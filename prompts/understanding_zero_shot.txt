@@ -1,0 +1,31 @@
+Extract structured understanding from the library patron's message.
+Return ONLY a valid JSON object matching this exact schema (no markdown fences, no extra prose):
+
+{
+  "reasoning": "brief one-sentence analysis",
+  "intents": ["list of one or more intents from: search_book, reserve_book, cancel_reservation, renew_loan, check_loans, check_reservations, check_fines, check_family_info, update_address, library_faq, save_preference, inspect_memory, forget_memory, switch_member, confirm_action, deny_action, out_of_scope"],
+  "slots": {
+    "title": null,
+    "author": null,
+    "genre": null,
+    "format": null,
+    "book_id": null,
+    "isbn": null,
+    "reservation_id": null,
+    "loan_id": null,
+    "new_address": null,
+    "preference_key": null,
+    "preference_value": null,
+    "forget_target": null,
+    "target_member_name": null
+  },
+  "missing_slots": ["list of required slot names missing for the requested intent(s), or empty list"],
+  "is_multi_request": false,
+  "is_out_of_scope": false,
+  "refusal_reason": null,
+  "requires_confirmation": false,
+  "confidence": 0.0
+}
+
+User message: {user_message}
+Active context: {context_summary}
