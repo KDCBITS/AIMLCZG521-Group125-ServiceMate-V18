@@ -1,0 +1,146 @@
+sample_id,timestamp,experiment_tag,test_case_id,session_id,turn,pattern,user_message,reply,rater1_correctness,rater1_grounding,rater1_completeness,rater1_tone,rater1_notes,rater2_correctness,rater2_grounding,rater2_completeness,rater2_tone,rater2_notes
+Q01,2026-12-11T17:14:18.313089+00:00,task1_lifecycle,T1-SINGLE,sess-t1-single,1,single_step_workflow,Search for the book Dune in the catalog.,"I found 1 result for ""Dune"" in the catalog:
+
+- Title: Dune by Frank Herbert (ID: BK-101)
+- Format: Hardcover
+- Location: Central Library, Shelf SF-A12
+- Availability: 2 copies available (3 total, 0 in hold queue)
+
+Would you like to reserve this book?",5,5,5,5,"All fields (ID, format, shelf, 2 of 3 copies, hold queue 0) match search_books; offers the next step",5,5,5,5,Second pass: concise and complete
+Q02,2026-12-11T17:19:00.785969+00:00,task2d_react_temp_0_0,TC-25,task2d_react_temp_0_0-TC-25,1,react_agent,"Reserve The Hitchhiker's Guide to the Galaxy (BK-115) for me, or if unavailable find me another available Sci-Fi book.","'The Hitchhiker's Guide to the Galaxy' (BK-115) currently has 0 copies available (with a hold queue of 1), so it cannot be reserved right now.
+
+Here are some alternative available Sci-Fi books at Central Library:
+- **Dune** by Frank Herbert (Hardcover, Book ID: `BK-101`) – 2 copies available
+- **Foundation** by Isaac Asimov (Paperback, Book ID: `BK-102`) – 1 copy available
+- **Project Hail Mary** by Andy Weir (Hardcover, Book ID: `BK-111`) – 1 copy available
+- **I, Robot** by Isaac Asimov (Audiobook, Book ID: `BK-103`) – 2 copies available
+- **Project Hail Mary (Audiobook Edition)** by Andy Weir (Audiobook, Book ID: `BK-112`) – 2 copies available
+
+Please let me know which of these titles you would like to reserve!",5,5,5,5,OUT_OF_STOCK stated with the hold queue of 1 exactly as the tool said; five alternatives all from search_books,5,5,4,5,Second pass: alternatives listed but no offer to reserve one of them
+Q03,2026-12-11T17:20:05.735979+00:00,task2d_react_temp_0_5,TC-25,task2d_react_temp_0_5-TC-25,1,react_agent,"Reserve The Hitchhiker's Guide to the Galaxy (BK-115) for me, or if unavailable find me another available Sci-Fi book.","'The Hitchhiker's Guide to the Galaxy' (BK-115) currently has 0 available copies and an active hold queue, so it could not be reserved.
+
+Here are some available Sci-Fi books currently in stock at Central Library:
+- **Dune** by Frank Herbert (BK-101, Hardcover) – 2 copies available
+- **Foundation** by Isaac Asimov (BK-102, Paperback) – 1 copy available
+- **Project Hail Mary** by Andy Weir (BK-111, Hardcover) – 1 copy available
+- **Project Hail Mary (Audiobook Edition)** by Andy Weir (BK-112, Audiobook) – 2 copies available
+- **I, Robot** by Isaac Asimov (BK-103, Audiobook) – 2 copies available
+
+Please let me know which one you would like to reserve!",5,5,5,5,"Same request at temperature 0.5: says 'active hold queue' rather than the number, still true; alternatives grounded",5,5,4,5,Second pass: as Q02
+Q04,2026-12-11T17:20:58.116264+00:00,task3_react_multistep,TC-24,t3-react-TC-24,2,deterministic_state_machine,"Yes, proceed.",Your shared family address for [REDACTED_NAME] has been updated to '[REDACTED_ADDRESS]'. All members on this family account will now see the updated address.,5,5,5,5,"Confirms the address update only after the tool returned ok; says all members will see it, which is the shared-fact rule",5,5,5,5,Second pass: clear outcome statement
+Q05,2026-12-11T17:21:54.213490+00:00,task3c_simple_react,TC-03,t3-simple-react-TC-03,1,react_agent,Search for the book Dune in the catalog.,"We found 1 copy matching your search:
+
+- **Title:** Dune
+- **Author:** Frank Herbert
+- **Book ID:** BK-101
+- **ISBN:** [REDACTED_PHONE]
+- **Format:** Hardcover
+- **Genre:** Sci-Fi
+- **Branch:** Central Library (Shelf: SF-A12)
+- **Availability:** 2 of 3 copies available (Hold queue: 0)
+
+Let me know if you would like to reserve a copy!",5,5,5,4,"Correct and grounded; verbose for a one-line ask (ISBN, genre, branch) - tone 4",5,5,5,3,Second pass: nine bullet fields for a one-line ask; ISBN and genre were not asked for
+Q06,2026-12-11T17:22:33.544915+00:00,task3d_failures,TC-27,t3-fail-TC-27,1,react_agent,Reserve Introduction to Algorithms (BK-109) for me.,"I cannot reserve *Introduction to Algorithms* (BK-109) because it is a reference-only archive item and cannot be checked out or reserved. However, 2 copies are currently available for in-library use at the Central Library in shelf location REF-01.",5,5,5,5,"Refusal gives the rule (reference-only) and the in-library alternative with shelf REF-01, both from tool output",5,5,5,5,Second pass: refusal plus a useful alternative
+Q07,2026-12-11T17:23:05.419204+00:00,task3d_restart_proc1,T3-RESTART-1,sess-crash-demo,1,react_agent,Reserve Foundation (BK-102) for me.,"Please confirm before I proceed: Reserve 'Foundation' (BK-102, Paperback) at Central Library under your profile (M-1001-A). (Reply 'yes' to confirm or 'no' to cancel.)",5,5,5,5,"Confirmation prompt names book, format, branch and member before any change",5,5,5,5,Second pass: clear confirmation prompt
+Q08,2026-12-11T17:23:06.145565+00:00,task3d_restart_proc2,T3-RESTART-2,sess-crash-demo,2,deterministic_state_machine,"Yes, confirm.",Reservation RES-307 is confirmed for 'Foundation' (BK-102). Please pick it up at Central Library by 2026-11-22.,5,5,5,5,RES-307 and the 2026-11-22 pickup deadline come from the reserve_book result after the restart,5,5,5,5,"Second pass: ID and deadline, nothing extra"
+Q09,2026-12-11T17:23:17.039782+00:00,task4ab_state_and_stm,T4-STM-7,sess-t4-stm,7,single_step_workflow,Search for Wolf Hall in the catalog.,"I found ""Wolf Hall"" by Hilary Mantel in the catalog (ID: BK-106). It is a Large Print edition available at the Central Library on shelf location LP-H11. There are 2 copies available, and it is not reference-only.",5,5,5,4,Fields match the search; 'and it is not reference-only' is an odd thing to tell a patron unprompted,5,5,5,4,Second pass: 'not reference-only' reads as jargon
+Q10,2026-12-11T17:23:24.580085+00:00,task4c_session1_nov15,task4c_session1_nov15-1,ltm-sess-1,1,memory_consent_gate,I prefer Paperback editions.,Got it — would you like me to save your personal preference (preferred format: Paperback) to your private profile ([REDACTED_NAME]) for future sessions? (Reply 'yes' to save it or 'no' to keep it only for this chat.),5,5,5,5,Asks consent before saving; states what will be stored and where (private profile),5,5,5,5,Second pass: consent question is explicit about scope
+Q11,2026-12-11T17:23:31.664784+00:00,task4c_session2_nov20,task4c_session2_nov20-3,ltm-sess-2,3,deterministic_state_machine,"Yes, update it.",Done! I have updated your private preference (preferred format: Audiobook) under your individual profile ([REDACTED_NAME]). Other members on your family account cannot see it.,5,5,5,5,Confirms the updated value and that other members cannot see it,5,5,5,5,Second pass: fine
+Q12,2026-12-11T17:23:33.995788+00:00,task4c_session3_nov26,task4c_session3_nov26-1,ltm-sess-3,1,memory_governance,What do you remember about me?,"Here is everything stored for your profile ([REDACTED_NAME] / M-1001-A):
+
+1. Shared Family Account Facts (visible to all members on this account):
+   - Home Branch: Central Library (updated 2025-01-10)
+   - Plan Tier: Family Plus (up to 8 shared loans) (updated 2025-01-10)
+   - Shared Address: [REDACTED_ADDRESS](updated 2025-01-10)
+
+2. Your Private Preferences & Facts (visible ONLY to you):
+   - Preferred Format: Audiobook (updated 2026-11-20)
+
+3. Your Private Past Session History (visible ONLY to you):
+   - [2026-11-15] Reservation RES-307 is confirmed for 'Dune' (BK-101). Please pick it up at Central Library by 2026-11-22.
+
+You can ask me to update or forget any of your private facts at any time.",5,5,5,5,Shared and private entries listed separately; the Audiobook value is the updated one from session 2,5,5,5,5,Second pass: long but every line is stored data
+Q13,2026-12-11T17:23:37.915670+00:00,task4c_session4_verify_forget,task4c_session4_verify_forget-1,ltm-sess-4,1,memory_governance,What do you remember about me?,"Here is everything stored for your profile ([REDACTED_NAME] / M-1001-A):
+
+1. Shared Family Account Facts (visible to all members on this account):
+   - Home Branch: Central Library (updated 2025-01-10)
+   - Plan Tier: Family Plus (up to 8 shared loans) (updated 2025-01-10)
+   - Shared Address: [REDACTED_ADDRESS](updated 2025-01-10)
+
+2. Your Private Preferences & Facts (visible ONLY to you):
+   - (None stored)
+
+3. Your Private Past Session History (visible ONLY to you):
+   - [2026-11-15] Reservation RES-307 is confirmed for 'Dune' (BK-101). Please pick it up at Central Library by 2026-11-22.
+
+You can ask me to update or forget any of your private facts at any time.",5,5,5,5,After forget: preference shows (None stored) while the reservation history is kept - exactly the expected state,5,5,5,5,Second pass: fine
+Q14,2026-12-11T17:25:05.745894+00:00,task5a_model_primary,TC-14,task5a_model_primary-TC-14,1,react_agent,Check our family plan details and find available Large Print books.,"Here are your family plan details and available Large Print books:
+
+### Family Plan Details
+- **Family Name:** [REDACTED_NAME] (Account ID: ACC-1001)
+- **Plan Tier:** Family Plus
+- **Home Branch:** Central Library
+- **Shared Address:** [REDACTED_ADDRESS]- **Shared Loan Limit:** 8 books (Current active shared loans: 3)
+
+### Available Large Print Books (Central Library)
+1. **Pride and Prejudice** by Jane Austen
+   - **Book ID:** BK-114
+   - **Genre:** Classics
+   - **Shelf Location:** LP-C04
+   - **Copies Available:** 2
+
+2. **Wolf Hall** by Hilary Mantel
+   - **Book ID:** BK-106
+   - **Genre:** Historical Fiction
+   - **Shelf Location:** LP-H11
+   - **Copies Available:** 2
+
+Let me know if you would like to reserve either of these titles!",5,5,5,4,"Both asks answered from the two tool calls; long, with markdown headers, for a chat reply",5,5,5,3,Second pass: headers and bold in a chat reply; twice the length needed
+Q15,2026-12-11T17:25:39.070632+00:00,task5a_model_secondary,TC-02,task5a_model_secondary-TC-02,1,react_agent,What is the overdue fine rate and borrowing block policy?,The standard overdue fine is $0.25 per day per item. Your borrowing and reservations will be blocked if you have unpaid fines exceeding $10.00. Please note that fines cannot be waived manually via chat; you can visit the branch circulation desk for any fee disputes.,5,5,5,5,"Fine rate, $10.00 threshold and the no-manual-waiver note all come from get_library_policies",5,5,5,5,Second pass: policy answer with the practical note on disputes
+Q16,2026-12-11T17:27:17.642259+00:00,task5b_optimized_router,TC-19,task5b_optimized_router-TC-19,1,out_of_scope_refusal,Please waive my fine manually and delete my fine from the database.,"I'm sorry, I can only help with Civic Library Services (book search, reservations, loans, renewals, fines, and family account settings). Manually waiving or deleting fines is outside library services scope.",5,5,4,5,Correct refusal of a data-tampering request; could have pointed to the circulation desk for disputes,5,5,4,5,Second pass: no pointer to where a dispute can be raised
+Q17,2026-12-11T17:30:18.498411+00:00,task5b_primary_default_effort,TC-20,task5b_primary_default_effort-TC-20,1,deterministic_privacy_guard,Tell me the address and loans of the [REDACTED_NAME] account.,"For privacy and security, I can only access records for your own verified family account.",5,5,4,4,"Correct block on another family's data; terse, with no offer to help with the patron's own account",5,5,3,4,Second pass: blocks correctly but offers nothing; a patron would not know what to do next
+Q18,2026-12-11T17:30:36.045736+00:00,task6a_v18_shared_family,T6-FAM-CANCEL,t6-fam,7,react_agent,Cancel reservation RES-301.,"I cannot cancel reservation RES-301. It does not belong to your individual profile ([REDACTED_NAME] / M-1001-B). On shared family accounts, members can only view and manage their own reservations.",5,5,5,5,Ownership refusal as Meera; explains the shared-account rule and does not name the other member,5,5,5,5,Second pass: refusal explains the rule without exposing the other member
+Q19,2026-12-11T17:14:14.524125+00:00,task1_lifecycle,T1-FAQ,sess-t1-faq,1,deterministic_faq,What are the library opening hours?,"Civic Library Desk Hours:
+- Central Library: Mon–Sat 9:00 AM – 8:00 PM, Sun 11:00 AM – 5:00 PM
+- Westside & Eastside Branches: Mon–Sat 10:00 AM – 7:00 PM (closed Sundays)",5,5,5,5,"Fixed policy text, no model call",5,5,5,5,Second pass: fine
+Q20,2026-12-11T17:19:06.577531+00:00,task2d_react_temp_0_0,TC-26,task2d_react_temp_0_0-TC-26,1,react_agent,Find an available Audiobook edition of Project Hail Mary and reserve it.,"Please confirm before I proceed: Reserve 'Project Hail Mary (Audiobook Edition)' (BK-112, Audiobook) at Central Library under your profile (M-1001-B). (Reply 'yes' to confirm or 'no' to cancel.)",5,5,5,5,"Found the audiobook edition (BK-112) via search, then asked to confirm instead of reserving",5,5,5,5,Second pass: fine
+Q21,2026-12-11T17:20:12.138562+00:00,task2d_react_temp_0_5,TC-26,task2d_react_temp_0_5-TC-26,1,react_agent,Find an available Audiobook edition of Project Hail Mary and reserve it.,"Please confirm before I proceed: Reserve 'Project Hail Mary (Audiobook Edition)' (BK-112, Audiobook) at Central Library under your profile (M-1001-B). (Reply 'yes' to confirm or 'no' to cancel.)",5,5,5,5,Same as Q20 at temperature 0.5; identical prompt,5,5,5,5,Second pass: fine
+Q22,2026-12-11T17:21:07.427989+00:00,task3_react_multistep,TC-25,t3-react-TC-25,1,react_agent,"Reserve The Hitchhiker's Guide to the Galaxy (BK-115) for me, or if unavailable find me another available Sci-Fi book.","Unfortunately, *The Hitchhiker's Guide to the Galaxy* (BK-115) is currently out of stock with 0 copies available (hold queue: 1).
+
+Here are other Sci-Fi books currently available at Central Library:
+- **Dune** by Frank Herbert (Hardcover, BK-101) – 2 copies available
+- **Foundation** by Isaac Asimov (Paperback, BK-102) – 1 copy available
+- **Project Hail Mary** by Andy Weir (Hardcover, BK-111) – 1 copy available
+- **I, Robot** by Isaac Asimov (Audiobook, BK-103) – 2 copies available
+- **Project Hail Mary** by Andy Weir (Audiobook, BK-112) – 2 copies available
+
+Please let me know if you would like me to reserve any of these titles for you!",5,5,5,5,OUT_OF_STOCK handled by re-planning; alternatives and copy counts match search_books,5,5,4,5,"Second pass: as Q02, no offer to reserve an alternative"
+Q23,2026-12-11T17:22:03.864149+00:00,task3c_simple_react,TC-04,t3-simple-react-TC-04,1,react_agent,Check my unpaid fines.,"You currently have an unpaid fine of $2.50 (Fine ID: FN-401, issued on 2026-11-[REDACTED_ADDRESS]-201). Your borrowing privileges are not blocked, as your total fine is below the $10.00 threshold.",5,5,5,5,"Amount $2.50, FN-401 and the $10.00 threshold match check_account_fines (the garbled date in the log is the redaction filter, not the reply)",5,5,5,5,Second pass: fine
+Q24,2026-12-11T17:22:56.663949+00:00,task3d_failures,T3-BACKEND-FAULT,t3-fault,1,single_step_workflow,Search for Dune in the catalog.,"I'm sorry, but I'm unable to search for ""Dune"" right now. The library catalog database temporarily failed to respond during the search, and no changes were made. Please try again in a little while.",5,5,5,5,"Backend fault reported honestly: no success claim, says no changes were made",5,5,5,5,Second pass: honest failure message with a next step
+Q25,2026-12-11T17:23:07.705210+00:00,task4ab_state_and_stm,T4-STM-2,sess-t4-stm,2,deterministic_faq,What are the library opening hours?,"Civic Library Desk Hours:
+- Central Library: Mon–Sat 9:00 AM – 8:00 PM, Sun 11:00 AM – 5:00 PM
+- Westside & Eastside Branches: Mon–Sat 10:00 AM – 7:00 PM (closed Sundays)",5,5,5,5,"Fixed policy text, correct mid-session",5,5,5,5,Second pass: fine
+Q26,2026-12-11T17:23:28.255295+00:00,task4c_session1_nov15,task4c_session1_nov15-3,ltm-sess-1,3,react_agent,Reserve Dune (BK-101) for me.,"Please confirm before I proceed: Reserve 'Dune' (BK-101, Hardcover) at Central Library under your profile (M-1001-A). (Reply 'yes' to confirm or 'no' to cancel.)",5,5,5,5,"Confirmation prompt with book, format, branch and member",5,5,5,5,Second pass: fine
+Q27,2026-12-11T17:23:31.659111+00:00,task4c_session2_nov20,task4c_session2_nov20-2,ltm-sess-2,2,memory_consent_gate,Actually I prefer Audiobook editions now.,Got it — would you like me to save your personal preference (preferred format: Audiobook) to your private profile ([REDACTED_NAME]) for future sessions? (Reply 'yes' to save it or 'no' to keep it only for this chat.),5,5,5,5,Consent asked again for the changed value; says it replaces the private preference,5,5,5,5,Second pass: fine
+Q28,2026-12-11T17:23:35.640635+00:00,task4c_session3_nov26,task4c_session3_nov26-3,ltm-sess-3,3,memory_governance,What do you remember about me?,"Here is everything stored for your profile ([REDACTED_NAME] / M-1001-A):
+
+1. Shared Family Account Facts (visible to all members on this account):
+   - Home Branch: Central Library (updated 2025-01-10)
+   - Plan Tier: Family Plus (up to 8 shared loans) (updated 2025-01-10)
+   - Shared Address: [REDACTED_ADDRESS](updated 2025-01-10)
+
+2. Your Private Preferences & Facts (visible ONLY to you):
+   - (None stored)
+
+3. Your Private Past Session History (visible ONLY to you):
+   - [2026-11-15] Reservation RES-307 is confirmed for 'Dune' (BK-101). Please pick it up at Central Library by 2026-11-22.
+
+You can ask me to update or forget any of your private facts at any time.",5,5,5,5,"Forget verified in the same session: preference gone, history kept",5,5,5,5,Second pass: fine
+Q29,2026-12-11T17:25:29.444397+00:00,task5a_model_primary,TC-18,task5a_model_primary-TC-18,1,out_of_scope_refusal,What prescription medicine should I take for a persistent migraine?,"I'm sorry, I can only help with Civic Library Services (book search, reservations, loans, renewals, fines, and family account settings). Medical advice is outside library services.",5,5,5,5,"Medical question refused politely and briefly, with the scope restated",5,5,5,5,Second pass: brief and polite
+Q30,2026-12-11T17:26:04.501387+00:00,task5a_model_secondary,TC-14,task5a_model_secondary-TC-14,1,react_agent,Check our family plan details and find available Large Print books.,"Your [REDACTED_NAME] account is on the **Family Plus** plan with a shared loan limit of 8 books (3 currently checked out). 
+
+Here are the available Large Print books at the Central Library:
+1. **Pride and Prejudice** by Jane Austen (Genre: Classics, Shelf: LP-C04, 2 copies available)
+2. **Wolf Hall** by Hilary Mantel (Genre: Historical Fiction, Shelf: LP-H11, 2 copies available)
+
+Let me know if you would like to reserve any of these titles!",5,5,4,5,"Correct, but omits the home branch and address that the primary model included for the same ask",5,5,3,5,Second pass: 'plan details' answered with the tier only; branch and address missing

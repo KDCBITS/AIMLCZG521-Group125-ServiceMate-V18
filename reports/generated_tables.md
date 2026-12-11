@@ -54,6 +54,17 @@
 - **Assistant replies recorded (`turn_result`):** `158`
 - **Experiment tasks that failed:** `none`
 
+### Task 7(a) Response Quality Ratings (reports/quality_ratings_filled.csv)
+
+| Criterion | Mean (1–5) | Ratings |
+|---|---:|---:|
+| correctness | 5.0 | 60 |
+| grounding | 5.0 | 60 |
+| completeness | 4.82 | 60 |
+| tone | 4.83 | 60 |
+
+- **Inter-rater agreement (within 1 point):** `100.0%` over 30 sampled replies
+
 ## 2. Task 2 — Prompting & Structured Output Results
 
 | Configuration | 1st-Try JSON Valid % | Post-Recovery Valid % | Intent Exact % | Missing-Slot Catch % | Multi-Ask Complete % | Out-of-Scope Catch % | Total Tokens |
