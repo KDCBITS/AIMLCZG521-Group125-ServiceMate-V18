@@ -1,7 +1,7 @@
 """Deterministic offline mock LLM provider for local CI, unit tests, and dry-runs.
 
 NOTE: Final assignment results and logs must be generated with real LLMs
-(e.g., Groq, Gemini, OpenAI, Ollama, or local HuggingFace GPU models). This mock exists ONLY
+(e.g., Gemini, Groq, OpenAI, or an Ollama/vLLM server). This mock exists ONLY
 for zero-cost unit testing and offline smoke verification.
 """
 from __future__ import annotations

@@ -3,8 +3,7 @@
 Supports:
   1. Hosted OpenAI-compatible APIs: groq, gemini, openai, openrouter
   2. Local OpenAI-compatible servers: ollama, vllm
-  3. Direct local inference via HuggingFace Transformers (CUDA GPU or Apple Silicon)
-  4. Offline Deterministic Mock Provider (unit testing only)
+  3. Offline Deterministic Mock Provider (unit testing only)
 
 Every call is automatically timed, token-counted, cost-estimated, and written
 unedited to StructuredLogger.
@@ -96,114 +95,6 @@ class LLMResponse:
     estimated_cost_usd: float
 
 
-class _HuggingFaceLocalBackend:
-    """Lazy-loading local HuggingFace backend for BOTH:
-      - NVIDIA GPU (CUDA + optional 4-bit bitsandbytes)
-      - Apple Silicon Mac (MPS + float16; one resident model to limit unified-memory use)
-    """
-
-    _cache: Dict[str, Any] = {}
-
-    @classmethod
-    def _evict_other_models(cls, keep_model_id: str) -> None:
-        """Keeps at most one local HF model resident to avoid out-of-memory on machines without a large GPU."""
-        import gc
-        import torch  # type: ignore
-
-        evicted = [k for k in list(cls._cache.keys()) if k != keep_model_id]
-        if not evicted:
-            return
-        for k in evicted:
-            del cls._cache[k]
-        gc.collect()
-        if torch.cuda.is_available():
-            torch.cuda.empty_cache()
-        elif hasattr(torch.backends, "mps") and torch.backends.mps.is_available():
-            try:
-                torch.mps.empty_cache()
-            except Exception:
-                pass
-
-    @classmethod
-    def generate(
-        cls,
-        messages: List[Dict[str, str]],
-        model_id: str,
-        *,
-        temperature: float = 0.0,
-        max_tokens: int = 800,
-        load_in_4bit: bool = True,
-    ) -> tuple[str, int, int, float]:
-        # Disable hf-xet middleware so downloads use reliable standard HTTPS CDN (avoids xethub timeouts)
-        os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
-        import torch  # type: ignore
-        from transformers import AutoModelForCausalLM, AutoTokenizer  # type: ignore
-
-        has_cuda = torch.cuda.is_available()
-        has_mps = hasattr(torch.backends, "mps") and torch.backends.mps.is_available()
-
-        if model_id not in cls._cache:
-            # Keep one model resident only where memory is tight (Apple MPS / CPU). On a CUDA GPU such as
-            # a 24 GB+ GPU both the 14B and 7B 4-bit models fit, and evicting would reload
-            # a model from disk on every primary<->secondary switch (every optimised turn).
-            if not has_cuda:
-                cls._evict_other_models(model_id)
-            print(f"[HuggingFace Local] Loading '{model_id}' on {'CUDA' if has_cuda else ('Apple MPS' if has_mps else 'CPU')}...", flush=True)
-            tokenizer = AutoTokenizer.from_pretrained(model_id)
-
-            if has_cuda and load_in_4bit:
-                from transformers import BitsAndBytesConfig  # type: ignore
-
-                model = AutoModelForCausalLM.from_pretrained(
-                    model_id,
-                    device_map="auto",
-                    quantization_config=BitsAndBytesConfig(
-                        load_in_4bit=True,
-                        bnb_4bit_compute_dtype=torch.bfloat16,
-                        bnb_4bit_quant_type="nf4",
-                    ),
-                )
-            elif has_cuda:
-                model = AutoModelForCausalLM.from_pretrained(
-                    model_id, device_map="auto", torch_dtype=torch.bfloat16
-                )
-            elif has_mps:
-                # Apple Silicon M1/M2/M3/M4: float16 on MPS (bitsandbytes CUDA is not used on macOS)
-                model = AutoModelForCausalLM.from_pretrained(
-                    model_id, torch_dtype=torch.float16, low_cpu_mem_usage=True
-                ).to("mps")
-            else:
-                model = AutoModelForCausalLM.from_pretrained(
-                    model_id, torch_dtype=torch.float32, low_cpu_mem_usage=True
-                )
-
-            model.eval()
-            cls._cache[model_id] = (tokenizer, model)
-
-        tokenizer, model = cls._cache[model_id]
-        t0 = time.perf_counter()
-        prompt_str = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
-        inputs = tokenizer(prompt_str, return_tensors="pt").to(model.device)
-        prompt_tokens = int(inputs["input_ids"].shape[1])
-
-        gen_kwargs: Dict[str, Any] = {
-            "max_new_tokens": max_tokens,
-            "pad_token_id": tokenizer.eos_token_id,
-        }
-        if temperature > 0.0:
-            gen_kwargs.update({"do_sample": True, "temperature": temperature, "top_p": 0.9})
-        else:
-            gen_kwargs["do_sample"] = False
-
-        with torch.no_grad():
-            outputs = model.generate(**inputs, **gen_kwargs)
-        new_tokens = outputs[0][prompt_tokens:]
-        completion_tokens = int(new_tokens.shape[0])
-        content = tokenizer.decode(new_tokens, skip_special_tokens=True).strip()
-        latency_ms = (time.perf_counter() - t0) * 1000.0
-        return content, prompt_tokens, completion_tokens, round(latency_ms, 2)
-
-
 class UnifiedLLMClient:
     """Single interface to invoke any configured LLM with automatic unedited logging."""
 
@@ -244,14 +135,6 @@ class UnifiedLLMClient:
             if self.provider == "mock":
                 content, p_tok, c_tok, lat_ms = self._mock.generate(
                     messages, model=chosen_model, temperature=temperature, stage=stage, json_mode=json_mode
-                )
-            elif self.provider == "huggingface":
-                content, p_tok, c_tok, lat_ms = _HuggingFaceLocalBackend.generate(
-                    messages,
-                    chosen_model,
-                    temperature=temperature,
-                    max_tokens=max_tokens,
-                    load_in_4bit=self.settings.hf_load_in_4bit,
                 )
             else:
                 content, p_tok, c_tok, lat_ms, usage_extra = self._call_with_retries(

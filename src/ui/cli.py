@@ -70,7 +70,7 @@ def main() -> None:
     parser.add_argument("--member", default="M-1001-A", help="Active family member ID (e.g., M-1001-A, M-1001-B)")
     parser.add_argument("--session", default=None, help="Session ID (pass an existing ID to resume after a restart)")
     parser.add_argument("--date", default=None, help="Session date YYYY-MM-DD (default from .env)")
-    parser.add_argument("--provider", default=None, help="Override LLM provider (groq|gemini|openai|ollama|huggingface|mock)")
+    parser.add_argument("--provider", default=None, help="Override LLM provider (gemini|groq|openai|openrouter|ollama|vllm|mock)")
     parser.add_argument("--reset-db", action="store_true", help="Reset and re-seed synthetic database before starting")
     args = parser.parse_args()
 

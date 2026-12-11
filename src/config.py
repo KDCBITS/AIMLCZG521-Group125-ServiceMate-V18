@@ -24,7 +24,7 @@ TESTS_DIR = PROJECT_ROOT / "tests"
 
 
 # Published pricing per 1M tokens (input_usd_per_1m, output_usd_per_1m).
-# For local GPU models (Ollama / vLLM / HuggingFace), API fee is $0.00;
+# For local OpenAI-compatible servers (Ollama / vLLM), API fee is $0.00;
 # compute-equivalent cost is also reported in Task 5(c).
 MODEL_PRICING_PER_1M: Dict[str, Tuple[float, float]] = {
     # Groq (paid on-demand rates for Task 5 cost modeling).
@@ -49,13 +49,7 @@ MODEL_PRICING_PER_1M: Dict[str, Tuple[float, float]] = {
     "gpt-4.1-mini": (0.40, 1.60),
     "gpt-4.1-nano": (0.10, 0.40),
     "gpt-4o": (2.50, 10.00),
-    # Local GPU / Apple Silicon MPS models (HuggingFace / Ollama / vLLM)
-    # Using equivalent cloud-GPU amortized rate for Task 5(c) cost modeling
-    "Qwen/Qwen2.5-14B-Instruct": (0.08, 0.16),
-    "Qwen/Qwen2.5-7B-Instruct": (0.04, 0.08),
-    "Qwen/Qwen2.5-3B-Instruct": (0.02, 0.04),
-    "Qwen/Qwen2.5-1.5B-Instruct": (0.015, 0.03),
-    "Qwen/Qwen2.5-0.5B-Instruct": (0.01, 0.02),
+    # Local OpenAI-compatible servers (Ollama / vLLM): equivalent cloud-GPU amortised rate for Task 5(c)
     "qwen2.5:14b": (0.08, 0.16),
     "qwen2.5:7b": (0.04, 0.08),
     "llama3.1:8b": (0.04, 0.08),
@@ -95,7 +89,6 @@ class Settings:
     token_budget: int = int(os.getenv("SERVICEMATE_TOKEN_BUDGET", "4096"))
     reply_reserve: int = int(os.getenv("SERVICEMATE_REPLY_RESERVE", "800"))
     default_session_date: str = os.getenv("SERVICEMATE_DEFAULT_DATE", "2026-11-15")
-    hf_load_in_4bit: bool = os.getenv("HF_LOAD_IN_4BIT", "true").lower() == "true"
     # Gemini 3.x models cannot switch thinking off; "low" keeps JSON turns cheap/fast. "" = provider default.
     gemini_reasoning_effort: str = os.getenv("GEMINI_REASONING_EFFORT", "low")
     # Retry budget for hosted APIs on 429 / 5xx / timeouts (exponential backoff, honours Retry-After).
@@ -131,7 +124,6 @@ def get_settings() -> Settings:
         token_budget=int(os.getenv("SERVICEMATE_TOKEN_BUDGET", "4096")),
         reply_reserve=int(os.getenv("SERVICEMATE_REPLY_RESERVE", "800")),
         default_session_date=os.getenv("SERVICEMATE_DEFAULT_DATE", "2026-11-15"),
-        hf_load_in_4bit=os.getenv("HF_LOAD_IN_4BIT", "true").lower() == "true",
         gemini_reasoning_effort=os.getenv("GEMINI_REASONING_EFFORT", "low"),
         llm_max_retries=int(os.getenv("SERVICEMATE_LLM_MAX_RETRIES", "5")),
     )

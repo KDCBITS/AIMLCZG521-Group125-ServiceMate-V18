@@ -1,8 +1,0 @@
-# Optional: local GPU / Apple Silicon inference via HuggingFace Transformers (SERVICEMATE_PROVIDER=huggingface).
-# Install ONLY when running models locally (a CUDA GPU with 24 GB or more, or a Mac with MPS).
--r requirements.txt
-torch>=2.3.0
-transformers>=4.44.0
-accelerate>=0.33.0
-# 4-bit NF4 quantisation (HF_LOAD_IN_4BIT=true) — Linux + NVIDIA CUDA only; not used on macOS.
-bitsandbytes>=0.43.0; sys_platform == "linux"

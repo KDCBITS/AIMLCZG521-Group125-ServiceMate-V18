@@ -101,13 +101,13 @@ def build_run_header(settings: Settings, only: List[str] | None) -> Dict[str, An
         "hostname": platform.node(),
         "gpu": _gpu_info(),
         "git_commit": _git_commit(),
-        "versions": {p: _pkg_version(p) for p in ("openai", "tiktoken", "pydantic", "streamlit", "torch", "transformers", "bitsandbytes")},
+        "versions": {p: _pkg_version(p) for p in ("openai", "tiktoken", "pydantic", "streamlit")},
     }
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run all ServiceMate V18 experiments (Tasks 1–6)")
-    parser.add_argument("--provider", default=None, help="Override provider (gemini|groq|openai|ollama|huggingface|mock)")
+    parser.add_argument("--provider", default=None, help="Override provider (gemini|groq|openai|openrouter|ollama|vllm|mock)")
     parser.add_argument("--primary-model", default=None, help="Override primary model ID")
     parser.add_argument("--secondary-model", default=None, help="Override secondary model ID")
     parser.add_argument("--log-path", default=None, help="Custom output JSONL log path")

@@ -105,10 +105,6 @@ with st.sidebar:
 
     with st.expander("Advanced Settings", expanded=False):
         st.text_input("Session ID", key="session_id")
-        single_model_mode = st.checkbox(
-            "Single-Model Mode (local HuggingFace on a memory-limited machine)",
-            value=(settings.provider == "huggingface"),
-        )
         st.caption(f"Provider: `{settings.provider}` | Model: `{settings.model_primary}`")
         if st.button("Reset Library Database", use_container_width=True):
             db.reset_and_seed()
@@ -119,7 +115,7 @@ with st.sidebar:
 
 
 @st.cache_resource
-def _get_manager(provider: str, primary: str, secondary: str, single_model: bool) -> ConversationManager:
+def _get_manager(provider: str, primary: str, secondary: str) -> ConversationManager:
     s = get_settings()
     s.provider = provider
     s.model_primary = primary
@@ -133,11 +129,10 @@ def _get_manager(provider: str, primary: str, secondary: str, single_model: bool
         settings=s,
         logger=log,
         optimization_enabled=True,
-        model_override=primary if single_model else None,
     )
 
 
-mgr = _get_manager(settings.provider, settings.model_primary, settings.model_secondary, single_model_mode)
+mgr = _get_manager(settings.provider, settings.model_primary, settings.model_secondary)
 
 
 def _render_chat_panel() -> None:

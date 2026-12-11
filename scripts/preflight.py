@@ -46,7 +46,7 @@ def main() -> None:
     # 2. Installed packages check
     print("\nPackage Status:")
     missing: list[str] = []
-    for pkg in ["pydantic", "dotenv", "openai", "tiktoken", "rich", "matplotlib", "pandas", "streamlit", "torch", "transformers", "bitsandbytes"]:
+    for pkg in ["pydantic", "dotenv", "openai", "tiktoken", "rich", "matplotlib", "pandas", "streamlit"]:
         try:
             mod = __import__(pkg)
             ver = getattr(mod, "__version__", "installed")
@@ -62,7 +62,6 @@ def main() -> None:
         "Groq API (Free Tier)": "api.groq.com",
         "Gemini API (Free Tier)": "generativelanguage.googleapis.com",
         "OpenAI API": "api.openai.com",
-        "HuggingFace Hub": "huggingface.co",
     }
     reach = {}
     for label, host in hosts.items():
@@ -86,19 +85,12 @@ def main() -> None:
         print("    SERVICEMATE_MODEL_PRIMARY=openai/gpt-oss-120b")
         print("    SERVICEMATE_MODEL_SECONDARY=openai/gpt-oss-20b")
         print("    (llama-3.3-70b-versatile / llama-3.1-8b-instant were retired by Groq on 2026-08-16)")
-    if has_gpu and reach.get("HuggingFace Hub"):
-        print("  OPTION C ($0 API cost — local inference on this machine's GPU):")
-        print("    SERVICEMATE_PROVIDER=huggingface")
-        print("    SERVICEMATE_MODEL_PRIMARY=Qwen/Qwen2.5-14B-Instruct")
-        print("    SERVICEMATE_MODEL_SECONDARY=Qwen/Qwen2.5-7B-Instruct")
-        print("    HF_LOAD_IN_4BIT=true")
-        print("    -> No external API key needed; GPU usage is visible in nvidia-smi for the report screenshots.")
     missing_core = [m for m in ("pydantic", "dotenv", "openai", "tiktoken", "streamlit") if m in missing]
     if missing_core:
         print(f"  Core packages still missing ({', '.join(missing_core)}): run  pip install -r requirements.txt  before any option.")
     if not any(reach.values()):
         print("  Outbound internet appears blocked in this sandbox/pod.")
-        print("  Check whether Ollama/vLLM or cached HuggingFace models exist on this machine,")
+        print("  Check whether an Ollama or vLLM server is available locally,")
         print("  or run offline unit tests with `--provider mock`.")
     print("=" * 72)
 

@@ -24,14 +24,12 @@
 
 ### Option B: Terminal CLI Setup
 ```bash
-# 1. Install dependencies (core only, <1 min). Add the GPU extras ONLY for local HuggingFace inference:
+# 1. Install dependencies (under a minute)
 pip install -r requirements.txt
-# pip install -r requirements-gpu.txt   # torch + transformers + bitsandbytes (several GB; only for local inference)
 
 # 2. Configure environment (copy template and add ONLY your chosen provider key)
 cp .env.example .env
-# Edit .env (recommended: SERVICEMATE_PROVIDER=gemini with a paid AI Studio key, ~$0.50 per full run;
-# OR local inference on a CUDA GPU or Apple Silicon: SERVICEMATE_PROVIDER=huggingface)
+# Edit .env (recommended: SERVICEMATE_PROVIDER=gemini with a paid AI Studio key, ~$0.50 per full run)
 
 # 3. Verify environment & run offline invariant tests
 python3 scripts/preflight.py
@@ -61,16 +59,15 @@ python3 scripts/analyze_logs.py
 
 ## 2. LLM Configuration
 
-The final runs were made with hosted Gemini models ; the same commands work on any Linux or macOS machine with Python 3.10+. `src/llm/client.py` supports all options below via `.env`. A full experiment run (Tasks 1–6) is ~300 LLM calls / ~400K tokens; the client retries 429/5xx with exponential backoff.
+The final run was made with hosted Gemini models on a local macOS machine, because the BITS Prayogshala pod was unavailable at submission time; the run environment is recorded in the log's `run_header` event. The same commands work unchanged on any Linux or macOS machine with Python 3.10+, including Prayogshala. `src/llm/client.py` supports all options below via `.env`. A full experiment run (Tasks 1–6) is ~300 LLM calls / ~400K tokens; the client retries 429/5xx with exponential backoff.
 
 | Option | Provider (`SERVICEMATE_PROVIDER`) | Primary Model | Secondary Model | Estimated Cost (All Tasks 1–6, one run) | Best When |
 |---|---|---|---|---|---|
 | **1 (Recommended)** | `gemini` | `gemini-3.8-flash` | `gemini-3.5-flash-lite` | **~$0.50** with `GEMINI_REASONING_EFFORT=low` (paid Tier 1 key from AI Studio) | Outbound HTTPS works; strong JSON reliability. Free tier daily caps are too small for the full suite |
 | **2** | `groq` | `openai/gpt-oss-120b` | `openai/gpt-oss-20b` | **~$0.10** paid (free tier: 1,000 req/day, 200K tokens/day per model — not enough for one full run) | Outbound HTTPS works; fastest inference. (Groq retired `llama-3.3-70b-versatile` / `llama-3.1-8b-instant` on 2026-08-16) |
-| **3** | `huggingface` | `Qwen/Qwen2.5-14B-Instruct` | `Qwen/Qwen2.5-7B-Instruct` | **$0.00 API** (local inference; needs a CUDA GPU with 24 GB or more, or Apple Silicon; ~25 GB download) | No outbound access to hosted APIs |
-| **4** | `openai` | `gpt-4o-mini` | `gpt-4.1-nano` | **~$0.10** | You already have OpenAI credit |
+| **3** | `openai` | `gpt-4o-mini` | `gpt-4.1-nano` | **~$0.10** | You already have OpenAI credit |
 
-> **Note:** `--provider mock` exists strictly for fast offline unit testing (`tests/test_suite.py`); its outputs are scripted and must never appear in the submitted log. Always run the final graded experiments (`--clean-log`) with **real LLMs** (Options 1–4 above). Model IDs and prices change every few months — confirm both in the provider console before the final run.
+> **Note:** `--provider mock` exists strictly for fast offline unit testing (`tests/test_suite.py`); its outputs are scripted and must never appear in the submitted log. Always run the final graded experiments (`--clean-log`) with **real LLMs** (Options 1–3 above). Model IDs and prices change every few months — confirm both in the provider console before the final run.
 
 ---
 
