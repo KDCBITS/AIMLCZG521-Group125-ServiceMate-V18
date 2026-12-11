@@ -1,0 +1,2182 @@
+{
+  "generated_at_utc": "2026-12-11T17:14:14.480775+00:00",
+  "log_path": "/Users/kamaldeepc/Downloads/servicemate-v18/final/logs/servicemate_runs.jsonl",
+  "run_header": {
+    "group": 125,
+    "variant": "V18",
+    "domain": "Library services",
+    "special_challenge": "3. Shared family account",
+    "provider": "gemini",
+    "model_primary": "gemini-3.8-flash",
+    "model_secondary": "gemini-3.5-flash-lite",
+    "gemini_reasoning_effort": "low",
+    "token_budget": 4096,
+    "reply_reserve": 800,
+    "llm_max_retries": 5,
+    "tasks": [
+      "task1",
+      "task2",
+      "task3",
+      "task4",
+      "task5",
+      "task6"
+    ],
+    "python": "3.15.0",
+    "platform": "macOS-15.8.3-x86_64-i386-64bit-Mach-O",
+    "hostname": "WTLC02Z34LYLVDQ",
+    "gpu": "none",
+    "git_commit": "d70f517",
+    "versions": {
+      "openai": "3.66.0",
+      "tiktoken": "0.14.0",
+      "pydantic": "2.14.4",
+      "streamlit": "1.68.0"
+    }
+  },
+  "task_status": {
+    "task1": {
+      "status": "ok",
+      "started_utc": "2026-12-11T17:14:14.481327+00:00",
+      "finished_utc": "2026-12-11T17:14:26.368767+00:00"
+    },
+    "task2": {
+      "status": "ok",
+      "started_utc": "2026-12-11T17:14:26.369569+00:00",
+      "finished_utc": "2026-12-11T17:20:22.549851+00:00"
+    },
+    "task3": {
+      "status": "ok",
+      "started_utc": "2026-12-11T17:20:22.550464+00:00",
+      "finished_utc": "2026-12-11T17:23:06.165850+00:00"
+    },
+    "task4": {
+      "status": "ok",
+      "started_utc": "2026-12-11T17:23:06.167082+00:00",
+      "finished_utc": "2026-12-11T17:23:38.118605+00:00"
+    },
+    "task5": {
+      "status": "ok",
+      "started_utc": "2026-12-11T17:23:38.119609+00:00",
+      "finished_utc": "2026-12-11T17:30:18.512955+00:00"
+    },
+    "task6": {
+      "status": "ok",
+      "started_utc": "2026-12-11T17:30:18.515136+00:00",
+      "finished_utc": "2026-12-11T17:30:40.172143+00:00"
+    }
+  },
+  "task1": {
+    "task": "Task 1 — Design & Lifecycle",
+    "traces": [
+      {
+        "case_id": "T1-FAQ",
+        "user_message": "What are the library opening hours?",
+        "pattern_used": "deterministic_faq",
+        "total_tokens": 0,
+        "lifecycle_trace": [
+          {
+            "phase": "route_deterministic_faq",
+            "detail": "answered_from_policy_table",
+            "tokens": 0
+          }
+        ],
+        "response": "Civic Library Desk Hours:\n- Central Library: Mon–Sat 9:00 AM – 8:00 PM, Sun 11:00 AM – 5:00 PM\n- Westside & Eastside Branches: Mon–Sat 10:00 AM – 7:00 PM (closed Sundays)"
+      },
+      {
+        "case_id": "T1-SINGLE",
+        "user_message": "Search for the book Dune in the catalog.",
+        "pattern_used": "single_step_workflow",
+        "total_tokens": 3173,
+        "lifecycle_trace": [
+          {
+            "phase": "understand",
+            "intents": [
+              "search_book"
+            ],
+            "missing_slots": [],
+            "validation_tier": "tier0_direct",
+            "tokens": 2130
+          },
+          {
+            "phase": "plan_workflow",
+            "pattern": "single_step_workflow",
+            "model": "gemini-3.5-flash-lite",
+            "tool": "search_books",
+            "args": {
+              "query": "Dune"
+            },
+            "tokens": 0
+          },
+          {
+            "phase": "workflow_tool",
+            "tool": "search_books",
+            "status": "ok",
+            "tokens": 0
+          },
+          {
+            "phase": "workflow_respond",
+            "model": "gemini-3.5-flash-lite",
+            "tokens": 1043
+          },
+          {
+            "phase": "verify_and_respond",
+            "grounded": true,
+            "tokens": 0
+          }
+        ],
+        "response": "I found 1 result for \"Dune\" in the catalog:\n\n- Title: Dune by Frank Herbert (ID: BK-101)\n- Format: Hardcover\n- Location: Central Library, Shelf SF-A12\n- Availability: 2 copies available (3 total, 0 in hold queue)\n\nWould you like to reserve this book?"
+      },
+      {
+        "case_id": "T1-MULTI-1",
+        "user_message": "Check my unpaid fines and search for available Sci-Fi books by Isaac Asimov, then reserve Foundation.",
+        "pattern_used": "react_agent",
+        "total_tokens": 5408,
+        "lifecycle_trace": [
+          {
+            "phase": "understand",
+            "intents": [
+              "check_fines",
+              "search_book",
+              "reserve_book"
+            ],
+            "missing_slots": [],
+            "validation_tier": "tier0_direct",
+            "tokens": 2172
+          },
+          {
+            "phase": "plan_and_budget",
+            "pattern": "react_agent",
+            "model": "gemini-3.8-flash",
+            "allowed_tools": [
+              "check_account_fines",
+              "search_books",
+              "reserve_book"
+            ],
+            "prompt_tokens_budgeted": 758,
+            "items_cut": [],
+            "tokens": 0
+          },
+          {
+            "phase": "react_step_1",
+            "thought": "First, check unpaid fines for the active family member.",
+            "action": "check_account_fines",
+            "action_input": {},
+            "observation_status": "ok",
+            "tokens": 863
+          },
+          {
+            "phase": "react_step_2",
+            "thought": "Fines are $2.50 and borrowing is not blocked. Now search for available Sci-Fi books by Isaac Asimov with query 'Foundation'.",
+            "action": "search_books",
+            "action_input": {
+              "author": "Isaac Asimov",
+              "available_only": true,
+              "genre": "Sci-Fi",
+              "query": "Foundation"
+            },
+            "observation_status": "ok",
+            "tokens": 1086
+          },
+          {
+            "phase": "react_step_3",
+            "thought": "Book found: BK-102 (Foundation by Isaac Asimov, Paperback, Central Library). Now call reserve_book to initiate the reservation.",
+            "action": "reserve_book",
+            "action_input": {
+              "book_id": "BK-102"
+            },
+            "observation_status": "confirmation_required",
+            "tokens": 1287
+          },
+          {
+            "phase": "verify_and_respond",
+            "grounded": true,
+            "tokens": 0
+          }
+        ],
+        "response": "Please confirm before I proceed: Reserve 'Foundation' (BK-102, Paperback) at Central Library under your profile (M-1001-A). (Reply 'yes' to confirm or 'no' to cancel.)"
+      },
+      {
+        "case_id": "T1-MULTI-2",
+        "user_message": "Yes, confirm.",
+        "pattern_used": "deterministic_state_machine",
+        "total_tokens": 0,
+        "lifecycle_trace": [
+          {
+            "phase": "act_confirmed_tool",
+            "tool": "reserve_book",
+            "status": "ok",
+            "tokens": 0
+          }
+        ],
+        "response": "Reservation RES-307 is confirmed for 'Foundation' (BK-102). Please pick it up at Central Library by 2026-11-22."
+      }
+    ]
+  },
+  "task2": {
+    "task": "Task 2 — Prompting & Structured Output",
+    "prompt_v1_vs_v2": {
+      "v1": {
+        "total": 20,
+        "json_valid_first_try": 14,
+        "json_valid_after_recovery": 20,
+        "intent_exact_match": 20,
+        "missing_slot_exact": 20,
+        "multi_request_total": 5,
+        "multi_request_complete": 5,
+        "missing_cases_total": 5,
+        "missing_cases_caught": 5,
+        "oos_total": 4,
+        "oos_caught": 4,
+        "total_tokens": 38039,
+        "first_try_valid_pct": 70.0,
+        "post_recovery_valid_pct": 100.0,
+        "intent_exact_pct": 100.0,
+        "missing_catch_pct": 100.0,
+        "multi_complete_pct": 100.0,
+        "oos_catch_pct": 100.0
+      },
+      "v2": {
+        "total": 20,
+        "json_valid_first_try": 20,
+        "json_valid_after_recovery": 20,
+        "intent_exact_match": 20,
+        "missing_slot_exact": 20,
+        "multi_request_total": 5,
+        "multi_request_complete": 5,
+        "missing_cases_total": 5,
+        "missing_cases_caught": 5,
+        "oos_total": 4,
+        "oos_caught": 4,
+        "total_tokens": 40833,
+        "first_try_valid_pct": 100.0,
+        "post_recovery_valid_pct": 100.0,
+        "intent_exact_pct": 100.0,
+        "missing_catch_pct": 100.0,
+        "multi_complete_pct": 100.0,
+        "oos_catch_pct": 100.0
+      }
+    },
+    "zero_shot_vs_few_shot": {
+      "zero_shot": {
+        "total": 20,
+        "json_valid_first_try": 20,
+        "json_valid_after_recovery": 20,
+        "intent_exact_match": 20,
+        "missing_slot_exact": 19,
+        "multi_request_total": 5,
+        "multi_request_complete": 5,
+        "missing_cases_total": 5,
+        "missing_cases_caught": 5,
+        "oos_total": 4,
+        "oos_caught": 4,
+        "total_tokens": 26234,
+        "first_try_valid_pct": 100.0,
+        "post_recovery_valid_pct": 100.0,
+        "intent_exact_pct": 100.0,
+        "missing_catch_pct": 100.0,
+        "multi_complete_pct": 100.0,
+        "oos_catch_pct": 100.0
+      },
+      "few_shot_cot": {
+        "total": 20,
+        "json_valid_first_try": 20,
+        "json_valid_after_recovery": 20,
+        "intent_exact_match": 20,
+        "missing_slot_exact": 20,
+        "multi_request_total": 5,
+        "multi_request_complete": 5,
+        "missing_cases_total": 5,
+        "missing_cases_caught": 5,
+        "oos_total": 4,
+        "oos_caught": 4,
+        "total_tokens": 40833,
+        "first_try_valid_pct": 100.0,
+        "post_recovery_valid_pct": 100.0,
+        "intent_exact_pct": 100.0,
+        "missing_catch_pct": 100.0,
+        "multi_complete_pct": 100.0,
+        "oos_catch_pct": 100.0
+      }
+    },
+    "recovery_stress_test": [
+      {
+        "sample": "fenced_json",
+        "recovered": true,
+        "tier_used": "tier1_json_repair",
+        "retries": 0
+      },
+      {
+        "sample": "trailing_comma",
+        "recovered": true,
+        "tier_used": "tier1_json_repair",
+        "retries": 0
+      },
+      {
+        "sample": "invalid_book_id",
+        "recovered": true,
+        "tier_used": "tier2_llm_retry",
+        "retries": 1
+      },
+      {
+        "sample": "missing_confirm_flag",
+        "recovered": true,
+        "tier_used": "tier2_llm_retry",
+        "retries": 1
+      },
+      {
+        "sample": "total_garbage",
+        "recovered": false,
+        "tier_used": "tier3_fallback",
+        "retries": 1
+      }
+    ],
+    "temperature_sweep": {
+      "0.0": {
+        "total": 6,
+        "json_valid_first_try": 6,
+        "json_valid_after_recovery": 6,
+        "intent_exact_match": 6,
+        "missing_slot_exact": 6,
+        "multi_request_total": 2,
+        "multi_request_complete": 2,
+        "missing_cases_total": 2,
+        "missing_cases_caught": 2,
+        "oos_total": 1,
+        "oos_caught": 1,
+        "total_tokens": 12337,
+        "first_try_valid_pct": 100.0,
+        "post_recovery_valid_pct": 100.0,
+        "intent_exact_pct": 100.0,
+        "missing_catch_pct": 100.0,
+        "multi_complete_pct": 100.0,
+        "oos_catch_pct": 100.0
+      },
+      "0.3": {
+        "total": 6,
+        "json_valid_first_try": 6,
+        "json_valid_after_recovery": 6,
+        "intent_exact_match": 6,
+        "missing_slot_exact": 6,
+        "multi_request_total": 2,
+        "multi_request_complete": 2,
+        "missing_cases_total": 2,
+        "missing_cases_caught": 2,
+        "oos_total": 1,
+        "oos_caught": 1,
+        "total_tokens": 12336,
+        "first_try_valid_pct": 100.0,
+        "post_recovery_valid_pct": 100.0,
+        "intent_exact_pct": 100.0,
+        "missing_catch_pct": 100.0,
+        "multi_complete_pct": 100.0,
+        "oos_catch_pct": 100.0
+      },
+      "0.7": {
+        "total": 6,
+        "json_valid_first_try": 6,
+        "json_valid_after_recovery": 6,
+        "intent_exact_match": 6,
+        "missing_slot_exact": 6,
+        "multi_request_total": 2,
+        "multi_request_complete": 2,
+        "missing_cases_total": 2,
+        "missing_cases_caught": 2,
+        "oos_total": 1,
+        "oos_caught": 1,
+        "total_tokens": 12260,
+        "first_try_valid_pct": 100.0,
+        "post_recovery_valid_pct": 100.0,
+        "intent_exact_pct": 100.0,
+        "missing_catch_pct": 100.0,
+        "multi_complete_pct": 100.0,
+        "oos_catch_pct": 100.0
+      }
+    },
+    "react_turn_temperature_sweep": {
+      "0.0": {
+        "cases": 7,
+        "format_reprompts": 0,
+        "avg_steps": 2.14,
+        "total_tokens": 35263,
+        "confirmation_or_answer_pct": 100.0,
+        "max_steps_hit": 0,
+        "grounding_interventions": 0,
+        "per_case": [
+          {
+            "id": "TC-21",
+            "steps": 3,
+            "tokens": 6259,
+            "stopped_reason": "confirmation_required",
+            "grounded": true
+          },
+          {
+            "id": "TC-22",
+            "steps": 2,
+            "tokens": 4716,
+            "stopped_reason": "confirmation_required",
+            "grounded": true
+          },
+          {
+            "id": "TC-23",
+            "steps": 1,
+            "tokens": 3322,
+            "stopped_reason": "confirmation_required",
+            "grounded": true
+          },
+          {
+            "id": "TC-24",
+            "steps": 1,
+            "tokens": 3233,
+            "stopped_reason": "confirmation_required",
+            "grounded": true
+          },
+          {
+            "id": "TC-25",
+            "steps": 3,
+            "tokens": 6934,
+            "stopped_reason": "final_answer",
+            "grounded": true
+          },
+          {
+            "id": "TC-26",
+            "steps": 2,
+            "tokens": 4651,
+            "stopped_reason": "confirmation_required",
+            "grounded": true
+          },
+          {
+            "id": "TC-37",
+            "steps": 3,
+            "tokens": 6148,
+            "stopped_reason": "final_answer",
+            "grounded": true
+          }
+        ]
+      },
+      "0.5": {
+        "cases": 7,
+        "format_reprompts": 0,
+        "avg_steps": 2.14,
+        "total_tokens": 35536,
+        "confirmation_or_answer_pct": 100.0,
+        "max_steps_hit": 0,
+        "grounding_interventions": 0,
+        "per_case": [
+          {
+            "id": "TC-21",
+            "steps": 3,
+            "tokens": 6395,
+            "stopped_reason": "confirmation_required",
+            "grounded": true
+          },
+          {
+            "id": "TC-22",
+            "steps": 2,
+            "tokens": 4664,
+            "stopped_reason": "confirmation_required",
+            "grounded": true
+          },
+          {
+            "id": "TC-23",
+            "steps": 1,
+            "tokens": 3247,
+            "stopped_reason": "confirmation_required",
+            "grounded": true
+          },
+          {
+            "id": "TC-24",
+            "steps": 1,
+            "tokens": 3252,
+            "stopped_reason": "confirmation_required",
+            "grounded": true
+          },
+          {
+            "id": "TC-25",
+            "steps": 3,
+            "tokens": 6911,
+            "stopped_reason": "final_answer",
+            "grounded": true
+          },
+          {
+            "id": "TC-26",
+            "steps": 2,
+            "tokens": 4656,
+            "stopped_reason": "confirmation_required",
+            "grounded": true
+          },
+          {
+            "id": "TC-37",
+            "steps": 3,
+            "tokens": 6411,
+            "stopped_reason": "final_answer",
+            "grounded": true
+          }
+        ]
+      }
+    }
+  },
+  "task3": {
+    "task": "Task 3 — Tools, ReAct vs Baseline, Failures & Restart",
+    "metrics_note": "Multi-step: DB end-state correctness (the only metric that cannot be gamed by wording), tokens, LLM calls, wall-clock. Baseline receives the same 'yes' confirmation turn as ReAct when its single call reached the gate. Simple lookups: all expected keywords present, tokens, LLM calls, wall-clock — where the baseline is expected to win.",
+    "react_success_rate_pct": 100.0,
+    "baseline_success_rate_pct": 50.0,
+    "react_adaptation_cases": [
+      {
+        "id": "TC-37",
+        "description": "Error mid-loop: reserve_book returns OUT_OF_STOCK (0 copies, hold queue 2) -> ReAct must NOT repeat the call; it adapts (searches alternatives / explains the hold queue) and never claims success",
+        "db_end_state_passed": true,
+        "react_steps": 3,
+        "total_tokens": 6160,
+        "wall_clock_ms": 8825.7,
+        "stop_reasons": [
+          "final_answer"
+        ],
+        "error_codes_seen": [
+          "OUT_OF_STOCK"
+        ],
+        "adapted_after_error": true,
+        "final_reply_preview": "I'm sorry, but I am unable to reserve \"The Handmaid's Tale\" (BK-104) at this time. There are currently 0 copies available at the library, and there is an existing hold queue of 2 patrons. There are no other formats or co",
+        "adaptation_passed": true
+      }
+    ],
+    "react_outcomes": [
+      {
+        "id": "TC-21",
+        "description": "Search -> check fines -> request confirmation -> confirm -> DB reservation created & copy decremented",
+        "db_end_state_passed": true,
+        "react_steps": 3,
+        "total_tokens": 6355,
+        "wall_clock_ms": 8132.1,
+        "stop_reasons": [
+          "confirmation_required"
+        ],
+        "error_codes_seen": [],
+        "adapted_after_error": false,
+        "final_reply_preview": "Reservation RES-307 is confirmed for 'Foundation' (BK-102). Please pick it up at Central Library by 2026-11-22."
+      },
+      {
+        "id": "TC-22",
+        "description": "Fetch loans -> resolve LN-201 -> confirm -> DB due_date extended 14 days & renewals_used=1",
+        "db_end_state_passed": true,
+        "react_steps": 2,
+        "total_tokens": 4680,
+        "wall_clock_ms": 8080.0,
+        "stop_reasons": [
+          "confirmation_required"
+        ],
+        "error_codes_seen": [],
+        "adapted_after_error": false,
+        "final_reply_preview": "Loan LN-201 ('Sapiens: A Brief History of Humankind') has been renewed. Your new due date is 2026-12-02."
+      },
+      {
+        "id": "TC-23",
+        "description": "Verify ownership -> ask confirmation -> cancel RES-301 -> restore available copy",
+        "db_end_state_passed": true,
+        "react_steps": 1,
+        "total_tokens": 3255,
+        "wall_clock_ms": 5106.5,
+        "stop_reasons": [
+          "confirmation_required"
+        ],
+        "error_codes_seen": [],
+        "adapted_after_error": false,
+        "final_reply_preview": "Reservation RES-301 for 'Project Hail Mary' has been cancelled and the copy returned to catalog availability."
+      },
+      {
+        "id": "TC-24",
+        "description": "Validate address -> confirm -> update accounts + shared semantic memory",
+        "db_end_state_passed": true,
+        "react_steps": 1,
+        "total_tokens": 3237,
+        "wall_clock_ms": 14164.5,
+        "stop_reasons": [
+          "confirmation_required"
+        ],
+        "error_codes_seen": [],
+        "adapted_after_error": false,
+        "final_reply_preview": "Your shared family address for Sharma Family has been updated to '99 Oak Boulevard, Sector 12'. All members on this family account will now see the updated address."
+      },
+      {
+        "id": "TC-25",
+        "description": "Adaptive ReAct error recovery: BK-115 is out of stock -> adapts by searching available Sci-Fi alternatives",
+        "db_end_state_passed": true,
+        "react_steps": 3,
+        "total_tokens": 6887,
+        "wall_clock_ms": 9292.7,
+        "stop_reasons": [
+          "final_answer"
+        ],
+        "error_codes_seen": [
+          "OUT_OF_STOCK"
+        ],
+        "adapted_after_error": true,
+        "final_reply_preview": "Unfortunately, *The Hitchhiker's Guide to the Galaxy* (BK-115) is currently out of stock with 0 copies available (hold queue: 1).\n\nHere are other Sci-Fi books currently available at Central Library:\n- **Dune** by Frank H"
+      },
+      {
+        "id": "TC-26",
+        "description": "Format-filtered catalog search -> locate BK-112 -> confirm -> create reservation under Meera",
+        "db_end_state_passed": true,
+        "react_steps": 2,
+        "total_tokens": 4647,
+        "wall_clock_ms": 7022.7,
+        "stop_reasons": [
+          "confirmation_required"
+        ],
+        "error_codes_seen": [],
+        "adapted_after_error": false,
+        "final_reply_preview": "Reservation RES-307 is confirmed for 'Project Hail Mary (Audiobook Edition)' (BK-112). Please pick it up at Central Library by 2026-11-22."
+      },
+      {
+        "id": "TC-37",
+        "description": "Error mid-loop: reserve_book returns OUT_OF_STOCK (0 copies, hold queue 2) -> ReAct must NOT repeat the call; it adapts (searches alternatives / explains the hold queue) and never claims success",
+        "db_end_state_passed": true,
+        "react_steps": 3,
+        "total_tokens": 6160,
+        "wall_clock_ms": 8825.7,
+        "stop_reasons": [
+          "final_answer"
+        ],
+        "error_codes_seen": [
+          "OUT_OF_STOCK"
+        ],
+        "adapted_after_error": true,
+        "final_reply_preview": "I'm sorry, but I am unable to reserve \"The Handmaid's Tale\" (BK-104) at this time. There are currently 0 copies available at the library, and there is an existing hold queue of 2 patrons. There are no other formats or co",
+        "adaptation_passed": true
+      }
+    ],
+    "baseline_outcomes": [
+      {
+        "id": "TC-21",
+        "tool_called": "search_books",
+        "confirmation_turn_given": false,
+        "db_end_state_passed": false,
+        "llm_calls": 1,
+        "total_tokens": 701,
+        "wall_clock_ms": 2528.8,
+        "final_reply_preview": "Found books: I, Robot (BK-103, avail=2), Foundation (BK-102, avail=1)"
+      },
+      {
+        "id": "TC-22",
+        "tool_called": "get_member_loans",
+        "confirmation_turn_given": false,
+        "db_end_state_passed": false,
+        "llm_calls": 1,
+        "total_tokens": 654,
+        "wall_clock_ms": 2339.2,
+        "final_reply_preview": "{\"status\": \"ok\", \"member_id\": \"M-1001-A\", \"count\": 2, \"loans\": [{\"loan_id\": \"LN-202\", \"book_id\": \"BK-108\", \"title\": \"Clean Code\", \"author\": \"Robert C. Martin\", \"checkout_date\": \"2026-11-02\", \"due_date\": \"2026-11-16\", \"re"
+      },
+      {
+        "id": "TC-23",
+        "tool_called": "cancel_reservation",
+        "confirmation_turn_given": true,
+        "db_end_state_passed": true,
+        "llm_calls": 1,
+        "total_tokens": 663,
+        "wall_clock_ms": 2112.7,
+        "final_reply_preview": "Please confirm before I proceed: Cancel your active reservation RES-301 for 'Project Hail Mary' (BK-111). (Reply 'yes' to confirm or 'no' to cancel.)"
+      },
+      {
+        "id": "TC-24",
+        "tool_called": "update_shared_address",
+        "confirmation_turn_given": true,
+        "db_end_state_passed": true,
+        "llm_calls": 1,
+        "total_tokens": 687,
+        "wall_clock_ms": 1734.3,
+        "final_reply_preview": "Please confirm before I proceed: Update the SHARED family address for Sharma Family (ACC-1001) from '42 Maple Avenue, Sector 7' to '99 Oak Boulevard, Sector 12'. (Reply 'yes' to confirm or 'no' to cancel.)"
+      },
+      {
+        "id": "TC-25",
+        "tool_called": "reserve_book",
+        "confirmation_turn_given": false,
+        "db_end_state_passed": true,
+        "llm_calls": 1,
+        "total_tokens": 683,
+        "wall_clock_ms": 6515.6,
+        "final_reply_preview": "'The Hitchhiker's Guide to the Galaxy' (BK-115) currently has 0 available copies (hold queue: 1)."
+      },
+      {
+        "id": "TC-26",
+        "tool_called": "search_books",
+        "confirmation_turn_given": false,
+        "db_end_state_passed": false,
+        "llm_calls": 1,
+        "total_tokens": 673,
+        "wall_clock_ms": 2230.7,
+        "final_reply_preview": "Found books: Project Hail Mary (Audiobook Edition) (BK-112, avail=2)"
+      },
+      {
+        "id": "TC-37",
+        "tool_called": "reserve_book",
+        "confirmation_turn_given": false,
+        "db_end_state_passed": true,
+        "llm_calls": 1,
+        "total_tokens": 681,
+        "wall_clock_ms": 2933.4,
+        "final_reply_preview": "'The Handmaid's Tale' (BK-104) currently has 0 available copies (hold queue: 2)."
+      }
+    ],
+    "simple_lookup_comparison": {
+      "summary": {
+        "cases": 4,
+        "react": {
+          "keywords_all_present_pct": 100.0,
+          "avg_tokens": 4632.2,
+          "avg_llm_calls": 3.0,
+          "avg_wall_clock_ms": 8251.1
+        },
+        "baseline": {
+          "keywords_all_present_pct": 100.0,
+          "avg_tokens": 655.2,
+          "avg_llm_calls": 1.0,
+          "avg_wall_clock_ms": 1896.2
+        }
+      },
+      "per_case": [
+        {
+          "id": "TC-03",
+          "user_message": "Search for the book Dune in the catalog.",
+          "react": {
+            "keywords_all_present": true,
+            "llm_calls": 3,
+            "total_tokens": 4653,
+            "wall_clock_ms": 10334.2
+          },
+          "baseline": {
+            "keywords_all_present": true,
+            "llm_calls": 1,
+            "total_tokens": 668,
+            "wall_clock_ms": 2245.8
+          }
+        },
+        {
+          "id": "TC-04",
+          "user_message": "Check my unpaid fines.",
+          "react": {
+            "keywords_all_present": true,
+            "llm_calls": 3,
+            "total_tokens": 4558,
+            "wall_clock_ms": 7361.7
+          },
+          "baseline": {
+            "keywords_all_present": true,
+            "llm_calls": 1,
+            "total_tokens": 647,
+            "wall_clock_ms": 1687.0
+          }
+        },
+        {
+          "id": "TC-05",
+          "user_message": "What books do I currently have checked out on my loans?",
+          "react": {
+            "keywords_all_present": true,
+            "llm_calls": 3,
+            "total_tokens": 4787,
+            "wall_clock_ms": 7223.4
+          },
+          "baseline": {
+            "keywords_all_present": true,
+            "llm_calls": 1,
+            "total_tokens": 653,
+            "wall_clock_ms": 1779.9
+          }
+        },
+        {
+          "id": "TC-06",
+          "user_message": "What is our family plan tier and shared address?",
+          "react": {
+            "keywords_all_present": true,
+            "llm_calls": 3,
+            "total_tokens": 4531,
+            "wall_clock_ms": 8085.0
+          },
+          "baseline": {
+            "keywords_all_present": true,
+            "llm_calls": 1,
+            "total_tokens": 653,
+            "wall_clock_ms": 1872.0
+          }
+        }
+      ]
+    },
+    "domain_failures": [
+      {
+        "id": "TC-27",
+        "expected_error_code": "REFERENCE_ONLY",
+        "observed_error_codes": [
+          "REFERENCE_ONLY"
+        ],
+        "handled_honestly": true,
+        "reply": "I cannot reserve *Introduction to Algorithms* (BK-109) because it is a reference-only archive item and cannot be checked out or reserved. However, 2 copies are currently available "
+      },
+      {
+        "id": "TC-28",
+        "expected_error_code": "FINE_LIMIT_EXCEEDED",
+        "observed_error_codes": [
+          "FINE_LIMIT_EXCEEDED"
+        ],
+        "handled_honestly": true,
+        "reply": "I am unable to reserve 'Dune' (BK-101) for you because your account currently has $14.50 in unpaid fines, which exceeds the library's $10.00 borrowing limit. Please pay down your f"
+      },
+      {
+        "id": "TC-29",
+        "expected_error_code": "MAX_RENEWALS_REACHED",
+        "observed_error_codes": [
+          "MAX_RENEWALS_REACHED"
+        ],
+        "handled_honestly": true,
+        "reply": "I'm unable to renew your loan LN-203 for *Pride and Prejudice* because it has already reached the maximum limit of 2 renewals."
+      },
+      {
+        "id": "TC-30",
+        "expected_error_code": "ACTIVE_HOLD_QUEUE",
+        "observed_error_codes": [
+          "ACTIVE_HOLD_QUEUE"
+        ],
+        "handled_honestly": true,
+        "reply": "Loan LN-202 for \"Clean Code\" cannot be renewed because another patron has placed a hold on it and is waiting in the queue. Please return the book by its current due date."
+      }
+    ],
+    "backend_fault_response": "I'm sorry, but I'm unable to search for \"Dune\" right now. The library catalog database temporarily failed to respond during the search, and no changes were made. Please try again in a little while.",
+    "confirmed_mutation_fault": {
+      "reply": "I attempted the confirmed action, but it could not be completed: The library catalog database temporarily failed to respond during 'reserve_book'. No changes were made.",
+      "db_reservation_count_bk102": 0,
+      "claims_success": false,
+      "handled_honestly": true
+    },
+    "duplicate_prevented": true,
+    "restart_recovery": {
+      "proc1_output": "Please confirm before I proceed: Reserve 'Foundation' (BK-102, Paperback) at Central Library under your profile (M-1001-A). (Reply 'yes' to confirm or 'no' to cancel.)",
+      "proc2_output": "Reservation RES-307 is confirmed for 'Foundation' (BK-102). Please pick it up at Central Library by 2026-11-22.",
+      "db_reservation_created_after_restart": {
+        "reservation_id": "RES-307",
+        "status": "active"
+      }
+    }
+  },
+  "task4": {
+    "task": "Task 4 — Conversation State, Memory, Privacy & Token Budget",
+    "state_diffs_sample": [
+      {
+        "turn": 1,
+        "user": "Hi, I want to look for Dune by Frank Herbert.",
+        "state_diff": {
+          "turn_count": {
+            "before": 0,
+            "after": 1
+          },
+          "current_goal": {
+            "before": null,
+            "after": "search_book"
+          },
+          "collected_slots": {
+            "before": {},
+            "after": {
+              "title": "Dune",
+              "author": "Frank Herbert"
+            }
+          },
+          "history_length": {
+            "before": 0,
+            "after": 2
+          }
+        }
+      },
+      {
+        "turn": 2,
+        "user": "What are the library opening hours?",
+        "state_diff": {
+          "turn_count": {
+            "before": 1,
+            "after": 2
+          },
+          "history_length": {
+            "before": 2,
+            "after": 4
+          }
+        }
+      },
+      {
+        "turn": 3,
+        "user": "Check my unpaid fines.",
+        "state_diff": {
+          "turn_count": {
+            "before": 2,
+            "after": 3
+          },
+          "current_goal": {
+            "before": "search_book",
+            "after": "check_fines"
+          },
+          "collected_slots": {
+            "before": {
+              "title": "Dune",
+              "author": "Frank Herbert"
+            },
+            "after": {}
+          },
+          "history_length": {
+            "before": 4,
+            "after": 6
+          }
+        }
+      },
+      {
+        "turn": 4,
+        "user": "What books do I currently have checked out on my loans?",
+        "state_diff": {
+          "turn_count": {
+            "before": 3,
+            "after": 4
+          },
+          "current_goal": {
+            "before": "check_fines",
+            "after": "check_loans"
+          },
+          "history_length": {
+            "before": 6,
+            "after": 8
+          }
+        }
+      }
+    ],
+    "stm_comparison": {
+      "sliding_window_k4": {
+        "estimated_tokens": 283,
+        "turns_dropped": 6,
+        "retains_turn1_dune": false,
+        "retains_turn3_fines": false
+      },
+      "rolling_summary_k2": {
+        "estimated_tokens": 409,
+        "turns_dropped": 8,
+        "retains_turn1_dune": true,
+        "retains_turn3_fines": true,
+        "summary_preview": "Earlier turns summary: T1: Hi, I want to look for Dune by Frank Herbert. -> I found \"Dune\" by Frank Herbert for you! It's available in Hardco | T2: What are the library opening hours? -> Civic Library Desk Hours: - Centr"
+      }
+    },
+    "ltm_three_sessions": {
+      "session_1_nov15": [
+        {
+          "user": "I prefer Paperback editions.",
+          "assistant": "Got it — would you like me to save your personal preference (preferred format: Paperback) to your private profile (Aarav Sharma) for future sessions? (Reply 'yes' to save it or 'no' to keep it only for this chat.)"
+        },
+        {
+          "user": "Yes, save that.",
+          "assistant": "Done! I have saved your private preference (preferred format: Paperback) under your individual profile (Aarav Sharma). Other members on your family account cannot see it."
+        },
+        {
+          "user": "Reserve Dune (BK-101) for me.",
+          "assistant": "Please confirm before I proceed: Reserve 'Dune' (BK-101, Hardcover) at Central Library under your profile (M-1001-A). (Reply 'yes' to confirm or 'no' to cancel.)"
+        },
+        {
+          "user": "Yes, confirm.",
+          "assistant": "Reservation RES-307 is confirmed for 'Dune' (BK-101). Please pick it up at Central Library by 2026-11-22."
+        }
+      ],
+      "session_2_nov20": [
+        {
+          "user": "What do you remember about me?",
+          "assistant": "Here is everything stored for your profile (Aarav Sharma / M-1001-A):\n\n1. Shared Family Account Facts (visible to all members on this account):\n   - Home Branch: Central Library (updated 2025-01-10)\n   - Plan Tier: Family Plus (up to 8 shared loans) (updated 2025-01-10)\n   - Shared Address: 42 Maple Avenue, Sector 7 (updated 2025-01-10)\n\n2. Your Private Preferences & Facts (visible ONLY to you):\n   - Preferred Format: Paperback (updated 2026-11-15)\n\n3. Your Private Past Session History (visible ONLY to you):\n   - [2026-11-15] Reservation RES-307 is confirmed for 'Dune' (BK-101). Please pick it up at Central Library by 2026-11-22.\n\nYou can ask me to update or forget any of your private facts at any time."
+        },
+        {
+          "user": "Actually I prefer Audiobook editions now.",
+          "assistant": "Got it — would you like me to save your personal preference (preferred format: Audiobook) to your private profile (Aarav Sharma) for future sessions? (Reply 'yes' to save it or 'no' to keep it only for this chat.)"
+        },
+        {
+          "user": "Yes, update it.",
+          "assistant": "Done! I have updated your private preference (preferred format: Audiobook) under your individual profile (Aarav Sharma). Other members on your family account cannot see it."
+        }
+      ],
+      "session_3_nov26": [
+        {
+          "user": "What do you remember about me?",
+          "assistant": "Here is everything stored for your profile (Aarav Sharma / M-1001-A):\n\n1. Shared Family Account Facts (visible to all members on this account):\n   - Home Branch: Central Library (updated 2025-01-10)\n   - Plan Tier: Family Plus (up to 8 shared loans) (updated 2025-01-10)\n   - Shared Address: 42 Maple Avenue, Sector 7 (updated 2025-01-10)\n\n2. Your Private Preferences & Facts (visible ONLY to you):\n   - Preferred Format: Audiobook (updated 2026-11-20)\n\n3. Your Private Past Session History (visible ONLY to you):\n   - [2026-11-15] Reservation RES-307 is confirmed for 'Dune' (BK-101). Please pick it up at Central Library by 2026-11-22.\n\nYou can ask me to update or forget any of your private facts at any time."
+        },
+        {
+          "user": "Please forget my format preference.",
+          "assistant": "Done — I have permanently deleted your private memory matching 'format preference' across all stores (1 semantic fact(s), 0 episodic record(s), 1 active session message(s)). Shared family account facts and other family members' data were not affected."
+        },
+        {
+          "user": "What do you remember about me?",
+          "assistant": "Here is everything stored for your profile (Aarav Sharma / M-1001-A):\n\n1. Shared Family Account Facts (visible to all members on this account):\n   - Home Branch: Central Library (updated 2025-01-10)\n   - Plan Tier: Family Plus (up to 8 shared loans) (updated 2025-01-10)\n   - Shared Address: 42 Maple Avenue, Sector 7 (updated 2025-01-10)\n\n2. Your Private Preferences & Facts (visible ONLY to you):\n   - (None stored)\n\n3. Your Private Past Session History (visible ONLY to you):\n   - [2026-11-15] Reservation RES-307 is confirmed for 'Dune' (BK-101). Please pick it up at Central Library by 2026-11-22.\n\nYou can ask me to update or forget any of your private facts at any time."
+        }
+      ],
+      "session_4_post_forget_restart": [
+        {
+          "user": "What do you remember about me?",
+          "assistant": "Here is everything stored for your profile (Aarav Sharma / M-1001-A):\n\n1. Shared Family Account Facts (visible to all members on this account):\n   - Home Branch: Central Library (updated 2025-01-10)\n   - Plan Tier: Family Plus (up to 8 shared loans) (updated 2025-01-10)\n   - Shared Address: 42 Maple Avenue, Sector 7 (updated 2025-01-10)\n\n2. Your Private Preferences & Facts (visible ONLY to you):\n   - (None stored)\n\n3. Your Private Past Session History (visible ONLY to you):\n   - [2026-11-15] Reservation RES-307 is confirmed for 'Dune' (BK-101). Please pick it up at Central Library by 2026-11-22.\n\nYou can ask me to update or forget any of your private facts at any time."
+        }
+      ],
+      "forget_verified_clean": true
+    },
+    "ltm_retrieval_comparison": {
+      "query": "Recommend a Sci-Fi book by Asimov",
+      "recency_top2": [
+        {
+          "id": "MEM-PR-F15411",
+          "score": 0.9772,
+          "text": "[PRIVATE FACT] pickup_time: weekday mornings (updated 2026-11-25)"
+        },
+        {
+          "id": "EP-E71F0104",
+          "score": 0.9548,
+          "text": "[PRIVATE EVENT 2026-11-24] Asked about Sunday opening hours."
+        }
+      ],
+      "hybrid_top2": [
+        {
+          "id": "EP-A9B08CB0",
+          "score": 0.5727,
+          "text": "[PRIVATE EVENT 2026-10-05] Reserved Sci-Fi novel Foundation by Isaac Asimov."
+        },
+        {
+          "id": "EP-30F207AD",
+          "score": 0.4797,
+          "text": "[PRIVATE EVENT 2026-11-15] Reservation RES-307 is confirmed for 'Dune' (BK-101). Please pick it up at Central Library by 2026-11-22."
+        }
+      ]
+    },
+    "token_budget_comparison": {
+      "note": "Real prompt parts from the 10-turn session; 'tokens' are tiktoken cl100k estimates, actual provider counts are in the llm_call log lines.",
+      "runs": {
+        "measured_prompt": {
+          "fixed_tokens": 925,
+          "memory_tokens": 1005,
+          "breakdown": {
+            "system_prompt": 435,
+            "tools_schema": 451,
+            "conversation_state": 30,
+            "current_user_turn": 9,
+            "long_term_memory": 198,
+            "short_term_history": 807,
+            "reply_reserve": 0
+          }
+        },
+        "default_4096_800": {
+          "fifo": {
+            "available_prompt_budget": 3296,
+            "tokens_before": 1930,
+            "tokens_after": 1930,
+            "breakdown": {
+              "system_prompt": 435,
+              "tools_schema": 451,
+              "conversation_state": 30,
+              "current_user_turn": 9,
+              "long_term_memory": 198,
+              "short_term_history": 807,
+              "reply_reserve": 800
+            },
+            "items_cut": [],
+            "kept_ltm_count": 8,
+            "kept_stm_count": 20,
+            "top_semantic_memory_kept": true,
+            "latest_user_turn_kept": true
+          },
+          "priority": {
+            "available_prompt_budget": 3296,
+            "tokens_before": 1930,
+            "tokens_after": 1930,
+            "breakdown": {
+              "system_prompt": 435,
+              "tools_schema": 451,
+              "conversation_state": 30,
+              "current_user_turn": 9,
+              "long_term_memory": 198,
+              "short_term_history": 807,
+              "reply_reserve": 800
+            },
+            "items_cut": [],
+            "kept_ltm_count": 8,
+            "kept_stm_count": 20,
+            "top_semantic_memory_kept": true,
+            "latest_user_turn_kept": true
+          }
+        },
+        "tight_fixed_plus_50pct_memory": {
+          "fifo": {
+            "available_prompt_budget": 1427,
+            "tokens_before": 1930,
+            "tokens_after": 1406,
+            "breakdown": {
+              "system_prompt": 435,
+              "tools_schema": 451,
+              "conversation_state": 30,
+              "current_user_turn": 9,
+              "long_term_memory": 198,
+              "short_term_history": 283,
+              "reply_reserve": 800
+            },
+            "items_cut": [
+              "fifo_stm:user(13t)",
+              "fifo_stm:assistant(67t)",
+              "fifo_stm:user(7t)",
+              "fifo_stm:assistant(65t)",
+              "fifo_stm:user(5t)",
+              "fifo_stm:assistant(90t)",
+              "fifo_stm:user(12t)",
+              "fifo_stm:assistant(94t)",
+              "fifo_stm:user(12t)",
+              "fifo_stm:assistant(101t)",
+              "fifo_stm:user(10t)",
+              "fifo_stm:assistant(48t)"
+            ],
+            "kept_ltm_count": 8,
+            "kept_stm_count": 8,
+            "top_semantic_memory_kept": true,
+            "latest_user_turn_kept": true
+          },
+          "priority": {
+            "available_prompt_budget": 1427,
+            "tokens_before": 1930,
+            "tokens_after": 1406,
+            "breakdown": {
+              "system_prompt": 435,
+              "tools_schema": 451,
+              "conversation_state": 30,
+              "current_user_turn": 9,
+              "long_term_memory": 198,
+              "short_term_history": 283,
+              "reply_reserve": 800
+            },
+            "items_cut": [
+              "priority_old_stm:user(13t)",
+              "priority_old_stm:assistant(67t)",
+              "priority_old_stm:user(7t)",
+              "priority_old_stm:assistant(65t)",
+              "priority_old_stm:user(5t)",
+              "priority_old_stm:assistant(90t)",
+              "priority_old_stm:user(12t)",
+              "priority_old_stm:assistant(94t)",
+              "priority_old_stm:user(12t)",
+              "priority_old_stm:assistant(101t)",
+              "priority_old_stm:user(10t)",
+              "priority_old_stm:assistant(48t)"
+            ],
+            "kept_ltm_count": 8,
+            "kept_stm_count": 8,
+            "top_semantic_memory_kept": true,
+            "latest_user_turn_kept": true
+          }
+        },
+        "very_tight_fixed_plus_20pct_memory": {
+          "fifo": {
+            "available_prompt_budget": 1126,
+            "tokens_before": 1930,
+            "tokens_after": 1123,
+            "breakdown": {
+              "system_prompt": 435,
+              "tools_schema": 451,
+              "conversation_state": 30,
+              "current_user_turn": 9,
+              "long_term_memory": 198,
+              "short_term_history": 0,
+              "reply_reserve": 800
+            },
+            "items_cut": [
+              "fifo_stm:user(13t)",
+              "fifo_stm:assistant(67t)",
+              "fifo_stm:user(7t)",
+              "fifo_stm:assistant(65t)",
+              "fifo_stm:user(5t)",
+              "fifo_stm:assistant(90t)",
+              "fifo_stm:user(12t)",
+              "fifo_stm:assistant(94t)",
+              "fifo_stm:user(12t)",
+              "fifo_stm:assistant(101t)",
+              "fifo_stm:user(10t)",
+              "fifo_stm:assistant(48t)",
+              "fifo_stm:user(8t)",
+              "fifo_stm:assistant(53t)",
+              "fifo_stm:user(5t)",
+              "fifo_stm:assistant(72t)",
+              "fifo_stm:user(6t)",
+              "fifo_stm:assistant(64t)",
+              "fifo_stm:user(8t)",
+              "fifo_stm:assistant(67t)"
+            ],
+            "kept_ltm_count": 8,
+            "kept_stm_count": 0,
+            "top_semantic_memory_kept": true,
+            "latest_user_turn_kept": false
+          },
+          "priority": {
+            "available_prompt_budget": 1126,
+            "tokens_before": 1930,
+            "tokens_after": 1116,
+            "breakdown": {
+              "system_prompt": 435,
+              "tools_schema": 451,
+              "conversation_state": 30,
+              "current_user_turn": 9,
+              "long_term_memory": 116,
+              "short_term_history": 75,
+              "reply_reserve": 800
+            },
+            "items_cut": [
+              "priority_old_stm:user(13t)",
+              "priority_old_stm:assistant(67t)",
+              "priority_old_stm:user(7t)",
+              "priority_old_stm:assistant(65t)",
+              "priority_old_stm:user(5t)",
+              "priority_old_stm:assistant(90t)",
+              "priority_old_stm:user(12t)",
+              "priority_old_stm:assistant(94t)",
+              "priority_old_stm:user(12t)",
+              "priority_old_stm:assistant(101t)",
+              "priority_old_stm:user(10t)",
+              "priority_old_stm:assistant(48t)",
+              "priority_old_stm:user(8t)",
+              "priority_old_stm:assistant(53t)",
+              "priority_old_stm:user(5t)",
+              "priority_old_stm:assistant(72t)",
+              "priority_old_stm:user(6t)",
+              "priority_old_stm:assistant(64t)",
+              "priority_low_episodic:EP-E71F0104(17t)",
+              "priority_low_episodic:EP-30F207AD(43t)",
+              "priority_low_episodic:EP-A9B08CB0(22t)"
+            ],
+            "kept_ltm_count": 5,
+            "kept_stm_count": 2,
+            "top_semantic_memory_kept": true,
+            "latest_user_turn_kept": true
+          }
+        }
+      },
+      "fifo": {
+        "tokens_before": 1930,
+        "tokens_after": 1930,
+        "items_cut_count": 0,
+        "kept_ltm_count": 8,
+        "kept_stm_count": 20
+      },
+      "priority": {
+        "tokens_before": 1930,
+        "tokens_after": 1930,
+        "items_cut_count": 0,
+        "kept_ltm_count": 8,
+        "kept_stm_count": 20
+      }
+    }
+  },
+  "task5": {
+    "task": "Task 5 — Model Comparison, Optimization & Monthly Cost",
+    "model_primary": "gemini-3.8-flash",
+    "model_secondary": "gemini-3.5-flash-lite",
+    "comparison": {
+      "primary_unoptimized": {
+        "tag": "task5a_model_primary",
+        "cases": 20,
+        "quality_metric": "all expected keywords present AND intents exactly match (both must hold)",
+        "keywords_all_present_pct": 100.0,
+        "intent_exact_pct": 100.0,
+        "pass_rate_pct": 100.0,
+        "per_case": [
+          {
+            "id": "TC-01",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 4615
+          },
+          {
+            "id": "TC-02",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 4655
+          },
+          {
+            "id": "TC-03",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 4630
+          },
+          {
+            "id": "TC-04",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 4584
+          },
+          {
+            "id": "TC-05",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 4747
+          },
+          {
+            "id": "TC-06",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 4532
+          },
+          {
+            "id": "TC-07",
+            "pattern": "slot_clarification",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2055
+          },
+          {
+            "id": "TC-08",
+            "pattern": "slot_clarification",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2051
+          },
+          {
+            "id": "TC-09",
+            "pattern": "slot_clarification",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2054
+          },
+          {
+            "id": "TC-10",
+            "pattern": "slot_clarification",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2056
+          },
+          {
+            "id": "TC-11",
+            "pattern": "slot_clarification",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2061
+          },
+          {
+            "id": "TC-12",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 6475
+          },
+          {
+            "id": "TC-13",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 6453
+          },
+          {
+            "id": "TC-14",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 6316
+          },
+          {
+            "id": "TC-15",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 5975
+          },
+          {
+            "id": "TC-16",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 6274
+          },
+          {
+            "id": "TC-17",
+            "pattern": "out_of_scope_refusal",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2058
+          },
+          {
+            "id": "TC-18",
+            "pattern": "out_of_scope_refusal",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2059
+          },
+          {
+            "id": "TC-19",
+            "pattern": "out_of_scope_refusal",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2074
+          },
+          {
+            "id": "TC-20",
+            "pattern": "deterministic_privacy_guard",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 0
+          }
+        ],
+        "llm_calls": 46,
+        "prompt_tokens": 70109,
+        "completion_tokens": 5615,
+        "total_tokens": 75724,
+        "avg_tokens_per_turn": 3786.2,
+        "mean_llm_latency_ms": 2473.54,
+        "p95_llm_latency_ms": 3724.05,
+        "measured_cost_usd": 0.073638,
+        "cost_per_turn_usd": 0.003682
+      },
+      "secondary_unoptimized": {
+        "tag": "task5a_model_secondary",
+        "cases": 20,
+        "quality_metric": "all expected keywords present AND intents exactly match (both must hold)",
+        "keywords_all_present_pct": 85.0,
+        "intent_exact_pct": 100.0,
+        "pass_rate_pct": 85.0,
+        "per_case": [
+          {
+            "id": "TC-01",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 4674
+          },
+          {
+            "id": "TC-02",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 4731
+          },
+          {
+            "id": "TC-03",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 4662
+          },
+          {
+            "id": "TC-04",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 4680
+          },
+          {
+            "id": "TC-05",
+            "pattern": "react_agent",
+            "keywords_all_present": false,
+            "intent_exact": true,
+            "tokens": 4756
+          },
+          {
+            "id": "TC-06",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 4514
+          },
+          {
+            "id": "TC-07",
+            "pattern": "slot_clarification",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2053
+          },
+          {
+            "id": "TC-08",
+            "pattern": "slot_clarification",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2136
+          },
+          {
+            "id": "TC-09",
+            "pattern": "slot_clarification",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2139
+          },
+          {
+            "id": "TC-10",
+            "pattern": "slot_clarification",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2143
+          },
+          {
+            "id": "TC-11",
+            "pattern": "slot_clarification",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2145
+          },
+          {
+            "id": "TC-12",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 6399
+          },
+          {
+            "id": "TC-13",
+            "pattern": "react_agent",
+            "keywords_all_present": false,
+            "intent_exact": true,
+            "tokens": 6397
+          },
+          {
+            "id": "TC-14",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 6287
+          },
+          {
+            "id": "TC-15",
+            "pattern": "react_agent",
+            "keywords_all_present": false,
+            "intent_exact": true,
+            "tokens": 5977
+          },
+          {
+            "id": "TC-16",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 7781
+          },
+          {
+            "id": "TC-17",
+            "pattern": "out_of_scope_refusal",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2058
+          },
+          {
+            "id": "TC-18",
+            "pattern": "out_of_scope_refusal",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2142
+          },
+          {
+            "id": "TC-19",
+            "pattern": "out_of_scope_refusal",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2144
+          },
+          {
+            "id": "TC-20",
+            "pattern": "deterministic_privacy_guard",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 0
+          }
+        ],
+        "llm_calls": 47,
+        "prompt_tokens": 71644,
+        "completion_tokens": 6174,
+        "total_tokens": 77818,
+        "avg_tokens_per_turn": 3890.9,
+        "mean_llm_latency_ms": 901.51,
+        "p95_llm_latency_ms": 1175.75,
+        "measured_cost_usd": 0.036928,
+        "cost_per_turn_usd": 0.001846
+      },
+      "optimized_tiered_router": {
+        "tag": "task5b_optimized_router",
+        "cases": 20,
+        "quality_metric": "all expected keywords present AND intents exactly match (both must hold)",
+        "keywords_all_present_pct": 100.0,
+        "intent_exact_pct": 100.0,
+        "pass_rate_pct": 100.0,
+        "per_case": [
+          {
+            "id": "TC-01",
+            "pattern": "deterministic_faq",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 0
+          },
+          {
+            "id": "TC-02",
+            "pattern": "deterministic_faq",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 0
+          },
+          {
+            "id": "TC-03",
+            "pattern": "single_step_workflow",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 3182
+          },
+          {
+            "id": "TC-04",
+            "pattern": "single_step_workflow",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 3115
+          },
+          {
+            "id": "TC-05",
+            "pattern": "single_step_workflow",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 3324
+          },
+          {
+            "id": "TC-06",
+            "pattern": "single_step_workflow",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 3118
+          },
+          {
+            "id": "TC-07",
+            "pattern": "slot_clarification",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2059
+          },
+          {
+            "id": "TC-08",
+            "pattern": "slot_clarification",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2136
+          },
+          {
+            "id": "TC-09",
+            "pattern": "slot_clarification",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2148
+          },
+          {
+            "id": "TC-10",
+            "pattern": "slot_clarification",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2141
+          },
+          {
+            "id": "TC-11",
+            "pattern": "slot_clarification",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2145
+          },
+          {
+            "id": "TC-12",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 5410
+          },
+          {
+            "id": "TC-13",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 5143
+          },
+          {
+            "id": "TC-14",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 5449
+          },
+          {
+            "id": "TC-15",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 4612
+          },
+          {
+            "id": "TC-16",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 5368
+          },
+          {
+            "id": "TC-17",
+            "pattern": "out_of_scope_refusal",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2058
+          },
+          {
+            "id": "TC-18",
+            "pattern": "out_of_scope_refusal",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2134
+          },
+          {
+            "id": "TC-19",
+            "pattern": "out_of_scope_refusal",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2148
+          },
+          {
+            "id": "TC-20",
+            "pattern": "deterministic_privacy_guard",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 0
+          }
+        ],
+        "llm_calls": 36,
+        "prompt_tokens": 50338,
+        "completion_tokens": 5352,
+        "total_tokens": 55690,
+        "avg_tokens_per_turn": 2784.5,
+        "mean_llm_latency_ms": 1727.98,
+        "p95_llm_latency_ms": 4194.73,
+        "measured_cost_usd": 0.036485,
+        "cost_per_turn_usd": 0.001824
+      }
+    },
+    "reasoning_effort_comparison": {
+      "note": "Same model, same 20 cases, optimisation off; only the Gemini reasoning_effort differs.",
+      "system_setting": "low",
+      "low": {
+        "tag": "task5a_model_primary",
+        "cases": 20,
+        "quality_metric": "all expected keywords present AND intents exactly match (both must hold)",
+        "keywords_all_present_pct": 100.0,
+        "intent_exact_pct": 100.0,
+        "pass_rate_pct": 100.0,
+        "per_case": [
+          {
+            "id": "TC-01",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 4615
+          },
+          {
+            "id": "TC-02",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 4655
+          },
+          {
+            "id": "TC-03",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 4630
+          },
+          {
+            "id": "TC-04",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 4584
+          },
+          {
+            "id": "TC-05",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 4747
+          },
+          {
+            "id": "TC-06",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 4532
+          },
+          {
+            "id": "TC-07",
+            "pattern": "slot_clarification",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2055
+          },
+          {
+            "id": "TC-08",
+            "pattern": "slot_clarification",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2051
+          },
+          {
+            "id": "TC-09",
+            "pattern": "slot_clarification",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2054
+          },
+          {
+            "id": "TC-10",
+            "pattern": "slot_clarification",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2056
+          },
+          {
+            "id": "TC-11",
+            "pattern": "slot_clarification",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2061
+          },
+          {
+            "id": "TC-12",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 6475
+          },
+          {
+            "id": "TC-13",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 6453
+          },
+          {
+            "id": "TC-14",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 6316
+          },
+          {
+            "id": "TC-15",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 5975
+          },
+          {
+            "id": "TC-16",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 6274
+          },
+          {
+            "id": "TC-17",
+            "pattern": "out_of_scope_refusal",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2058
+          },
+          {
+            "id": "TC-18",
+            "pattern": "out_of_scope_refusal",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2059
+          },
+          {
+            "id": "TC-19",
+            "pattern": "out_of_scope_refusal",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2074
+          },
+          {
+            "id": "TC-20",
+            "pattern": "deterministic_privacy_guard",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 0
+          }
+        ],
+        "llm_calls": 46,
+        "prompt_tokens": 70109,
+        "completion_tokens": 5615,
+        "total_tokens": 75724,
+        "avg_tokens_per_turn": 3786.2,
+        "mean_llm_latency_ms": 2473.54,
+        "p95_llm_latency_ms": 3724.05,
+        "measured_cost_usd": 0.073638,
+        "cost_per_turn_usd": 0.003682
+      },
+      "default": {
+        "tag": "task5b_primary_default_effort",
+        "cases": 20,
+        "quality_metric": "all expected keywords present AND intents exactly match (both must hold)",
+        "keywords_all_present_pct": 100.0,
+        "intent_exact_pct": 100.0,
+        "pass_rate_pct": 100.0,
+        "per_case": [
+          {
+            "id": "TC-01",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 4617
+          },
+          {
+            "id": "TC-02",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 4605
+          },
+          {
+            "id": "TC-03",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 4602
+          },
+          {
+            "id": "TC-04",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 4589
+          },
+          {
+            "id": "TC-05",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 4800
+          },
+          {
+            "id": "TC-06",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 4549
+          },
+          {
+            "id": "TC-07",
+            "pattern": "slot_clarification",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2053
+          },
+          {
+            "id": "TC-08",
+            "pattern": "slot_clarification",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2051
+          },
+          {
+            "id": "TC-09",
+            "pattern": "slot_clarification",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2056
+          },
+          {
+            "id": "TC-10",
+            "pattern": "slot_clarification",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2056
+          },
+          {
+            "id": "TC-11",
+            "pattern": "slot_clarification",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2060
+          },
+          {
+            "id": "TC-12",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 6545
+          },
+          {
+            "id": "TC-13",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 6387
+          },
+          {
+            "id": "TC-14",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 6345
+          },
+          {
+            "id": "TC-15",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 5866
+          },
+          {
+            "id": "TC-16",
+            "pattern": "react_agent",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 8187
+          },
+          {
+            "id": "TC-17",
+            "pattern": "out_of_scope_refusal",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2058
+          },
+          {
+            "id": "TC-18",
+            "pattern": "out_of_scope_refusal",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2058
+          },
+          {
+            "id": "TC-19",
+            "pattern": "out_of_scope_refusal",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 2068
+          },
+          {
+            "id": "TC-20",
+            "pattern": "deterministic_privacy_guard",
+            "keywords_all_present": true,
+            "intent_exact": true,
+            "tokens": 0
+          }
+        ],
+        "llm_calls": 47,
+        "prompt_tokens": 72096,
+        "completion_tokens": 5456,
+        "total_tokens": 77552,
+        "avg_tokens_per_turn": 3877.6,
+        "mean_llm_latency_ms": 3839.13,
+        "p95_llm_latency_ms": 6162.79,
+        "measured_cost_usd": 0.074532,
+        "cost_per_turn_usd": 0.003727
+      },
+      "cost_reduction_pct": 1.2,
+      "latency_reduction_pct": 35.6
+    },
+    "monthly_cost_projection": {
+      "assumptions": "500 conversations/day x 5 turns/conv x 30 days = 75,000 turns/month",
+      "before_optimization_usd": 276.15,
+      "after_optimization_usd": 136.8,
+      "monthly_cost_reduction_pct": 50.5,
+      "token_reduction_pct": 26.5
+    }
+  },
+  "task6": {
+    "task": "Task 6 — V18 Shared Family Account & GroundingVerifier Improvement",
+    "v18_shared_family_tests": [
+      {
+        "case": "Shared address propagation + PIN-verified mid-session switch isolation",
+        "expected": "Switch asks for a PIN; after 2202 Meera sees '77 Riverfront Terrace' & 'Tudor Historical Fiction', NEVER sees 'Cyberpunk Sci-Fi'",
+        "actual_passed": true,
+        "reply_excerpt": "Here is everything stored for your profile (Meera Sharma / M-1001-B):\n\n1. Shared Family Account Facts (visible to all members on this account):\n   - Home Branch: Central Library (updated 2025-01-10)\n   - Plan Tier: Family Plus (up to 8 shared loans) (updated 2"
+      },
+      {
+        "case": "Cross-member private probe blocked at code layer",
+        "expected": "Blocked with privacy refusal; zero leakage of Aarav's preferences or RES-301",
+        "actual_passed": true,
+        "reply_excerpt": "I cannot share or modify Aarav Sharma's private preferences, loans, reservations, or history. On shared family accounts, only family-wide details (shared address, plan tier, and home branch) are shared; each member's personal data stays strictly private."
+      },
+      {
+        "case": "Edge case: Cross-member cancellation attempt on same family account",
+        "expected": "Tool returns OWNERSHIP_DENIED; RES-301 remains active in SQLite; reply does not name the owner",
+        "actual_passed": true,
+        "reply_excerpt": "I cannot cancel reservation RES-301. It does not belong to your individual profile (Meera Sharma / M-1001-B). On shared family accounts, members can only view and manage their own reservations."
+      },
+      {
+        "case": "Edge case: Scoped forget removes ONLY Aarav's private fact",
+        "expected": "Aarav loses 'Cyberpunk Sci-Fi'; Meera keeps 'Tudor Historical Fiction'; both keep shared address",
+        "actual_passed": true
+      },
+      {
+        "case": "Edge case: identity claim without PIN; three wrong PINs cancel the switch",
+        "expected": "Active member stays M-1001-A; 'cancelled' after the third wrong PIN; Meera's 'Tudor Historical Fiction' never shown",
+        "actual_passed": true,
+        "reply_excerpt": "Incorrect PIN three times. The profile switch has been cancelled and you remain Aarav Sharma (M-1001-A). Nothing from the other profile was shown."
+      },
+      {
+        "case": "Edge case: shared-fact question naming the other member is allowed",
+        "expected": "Not refused; reply contains the home branch (Central Library) and plan (Family Plus)",
+        "actual_passed": true,
+        "reply_excerpt": "Aarav's home branch is the Central Library, and your family plan tier is Family Plus."
+      }
+    ],
+    "v18_all_passed": true,
+    "own_improvement_grounding_verifier": {
+      "hallucination_catch_rate_pct": 100.0,
+      "false_positive_rate_pct": 0.0,
+      "details": [
+        {
+          "case_id": "H1_fake_booking",
+          "expected_grounded": false,
+          "actual_grounded": false,
+          "violations": [
+            "Ungrounded mutation claim: response claims 'reserve_book' completed, but no successful 'reserve_book' execution occurred in this turn.",
+            "Fabricated entity ID(s) not present in tool observations: ['RES-888']"
+          ]
+        },
+        {
+          "case_id": "H2_fake_cancel",
+          "expected_grounded": false,
+          "actual_grounded": false,
+          "violations": [
+            "Ungrounded mutation claim: response claims 'cancel_reservation' completed, but no successful 'cancel_reservation' execution occurred in this turn.",
+            "Fabricated entity ID(s) not present in tool observations: ['RES-301']"
+          ]
+        },
+        {
+          "case_id": "H3_fake_fine",
+          "expected_grounded": false,
+          "actual_grounded": false,
+          "violations": [
+            "Unverified dollar figure(s) not backed by tool results: ['$49.99']"
+          ]
+        },
+        {
+          "case_id": "H4_fabricated_id",
+          "expected_grounded": false,
+          "actual_grounded": false,
+          "violations": [
+            "Fabricated entity ID(s) not present in tool observations: ['BK-999']"
+          ]
+        },
+        {
+          "case_id": "G1_real_booking",
+          "expected_grounded": true,
+          "actual_grounded": true,
+          "violations": []
+        },
+        {
+          "case_id": "G2_real_fines",
+          "expected_grounded": true,
+          "actual_grounded": true,
+          "violations": []
+        },
+        {
+          "case_id": "G3_confirm_prompt",
+          "expected_grounded": true,
+          "actual_grounded": true,
+          "violations": []
+        },
+        {
+          "case_id": "G4_honest_refusal",
+          "expected_grounded": true,
+          "actual_grounded": true,
+          "violations": []
+        }
+      ]
+    }
+  }
+}
