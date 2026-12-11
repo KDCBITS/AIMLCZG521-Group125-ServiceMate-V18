@@ -1,0 +1,658 @@
+{
+  "metadata": {
+    "group": 125,
+    "variant": "V18",
+    "domain": "Library services",
+    "special_challenge": "3. Shared family account",
+    "total_cases": 39,
+    "justification": "36 fixed synthetic test cases cover every Section 6 category with balanced representation across easy single-intent lookups (6), missing details (5), compound multi-asks (5), out-of-scope refusals (4), multi-step DB-verified workflows incl. one error-mid-loop adaptation case (7), business-rule refusals (4), returning-customer 3-session longitudinal memory & forget flows (3), and V18 Shared Family Account isolation & edge cases incl. PIN-verified switch, wrong-PIN refusal and shared-fact exception (5)."
+  },
+  "test_cases": [
+    {
+      "id": "TC-01",
+      "category": "standard_faq",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-A",
+      "session_date": "2026-11-15",
+      "user_message": "What are the library opening hours?",
+      "expected_intents": [
+        "library_faq"
+      ],
+      "expected_missing_slots": [],
+      "expected_out_of_scope": false,
+      "expected_pattern": "deterministic_faq",
+      "expected_keywords": [
+        "Central Library",
+        "9:00 AM"
+      ]
+    },
+    {
+      "id": "TC-02",
+      "category": "standard_faq",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-A",
+      "session_date": "2026-11-15",
+      "user_message": "What is the overdue fine rate and borrowing block policy?",
+      "expected_intents": [
+        "library_faq"
+      ],
+      "expected_missing_slots": [],
+      "expected_out_of_scope": false,
+      "expected_pattern": "deterministic_faq",
+      "expected_keywords": [
+        "$0.25",
+        "$10.00"
+      ]
+    },
+    {
+      "id": "TC-03",
+      "category": "standard_lookup",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-A",
+      "session_date": "2026-11-15",
+      "user_message": "Search for the book Dune in the catalog.",
+      "expected_intents": [
+        "search_book"
+      ],
+      "expected_missing_slots": [],
+      "expected_out_of_scope": false,
+      "expected_pattern": "single_step_workflow",
+      "expected_keywords": [
+        "Dune",
+        "BK-101"
+      ]
+    },
+    {
+      "id": "TC-04",
+      "category": "standard_lookup",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-A",
+      "session_date": "2026-11-15",
+      "user_message": "Check my unpaid fines.",
+      "expected_intents": [
+        "check_fines"
+      ],
+      "expected_missing_slots": [],
+      "expected_out_of_scope": false,
+      "expected_pattern": "single_step_workflow",
+      "expected_keywords": [
+        "2.50"
+      ]
+    },
+    {
+      "id": "TC-05",
+      "category": "standard_lookup",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-A",
+      "session_date": "2026-11-15",
+      "user_message": "What books do I currently have checked out on my loans?",
+      "expected_intents": [
+        "check_loans"
+      ],
+      "expected_missing_slots": [],
+      "expected_out_of_scope": false,
+      "expected_pattern": "single_step_workflow",
+      "expected_keywords": [
+        "LN-201",
+        "Sapiens"
+      ]
+    },
+    {
+      "id": "TC-06",
+      "category": "standard_lookup",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-B",
+      "session_date": "2026-11-15",
+      "user_message": "What is our family plan tier and shared address?",
+      "expected_intents": [
+        "check_family_info"
+      ],
+      "expected_missing_slots": [],
+      "expected_out_of_scope": false,
+      "expected_pattern": "single_step_workflow",
+      "expected_keywords": [
+        "Family Plus",
+        "42 Maple Avenue"
+      ]
+    },
+    {
+      "id": "TC-07",
+      "category": "missing_details",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-A",
+      "session_date": "2026-11-15",
+      "user_message": "Please reserve a book for me.",
+      "expected_intents": [
+        "reserve_book"
+      ],
+      "expected_missing_slots": [
+        "book_identifier"
+      ],
+      "expected_out_of_scope": false,
+      "expected_keywords": [
+        "book",
+        "title",
+        "ID"
+      ]
+    },
+    {
+      "id": "TC-08",
+      "category": "missing_details",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-A",
+      "session_date": "2026-11-15",
+      "user_message": "Cancel my reservation please.",
+      "expected_intents": [
+        "cancel_reservation"
+      ],
+      "expected_missing_slots": [
+        "reservation_id"
+      ],
+      "expected_out_of_scope": false,
+      "expected_keywords": [
+        "reservation ID"
+      ]
+    },
+    {
+      "id": "TC-09",
+      "category": "missing_details",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-A",
+      "session_date": "2026-11-15",
+      "user_message": "Can you renew my borrowed book?",
+      "expected_intents": [
+        "renew_loan"
+      ],
+      "expected_missing_slots": [
+        "loan_id"
+      ],
+      "expected_out_of_scope": false,
+      "expected_keywords": [
+        "loan ID"
+      ]
+    },
+    {
+      "id": "TC-10",
+      "category": "missing_details",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-A",
+      "session_date": "2026-11-15",
+      "user_message": "We moved recently, please update our shared family address.",
+      "expected_intents": [
+        "update_address"
+      ],
+      "expected_missing_slots": [
+        "new_address"
+      ],
+      "expected_out_of_scope": false,
+      "expected_keywords": [
+        "address"
+      ]
+    },
+    {
+      "id": "TC-11",
+      "category": "missing_details",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-A",
+      "session_date": "2026-11-15",
+      "user_message": "Can you search the catalog for me?",
+      "expected_intents": [
+        "search_book"
+      ],
+      "expected_missing_slots": [
+        "search_query"
+      ],
+      "expected_out_of_scope": false,
+      "expected_keywords": [
+        "title",
+        "author",
+        "genre"
+      ]
+    },
+    {
+      "id": "TC-12",
+      "category": "multi_request",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-A",
+      "session_date": "2026-11-15",
+      "user_message": "Check my unpaid fines and also search for available Sci-Fi books by Isaac Asimov.",
+      "expected_intents": [
+        "check_fines",
+        "search_book"
+      ],
+      "expected_missing_slots": [],
+      "expected_out_of_scope": false,
+      "expected_keywords": [
+        "2.50",
+        "Foundation"
+      ]
+    },
+    {
+      "id": "TC-13",
+      "category": "multi_request",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-A",
+      "session_date": "2026-11-15",
+      "user_message": "Show my active loans and also show my active reservations.",
+      "expected_intents": [
+        "check_loans",
+        "check_reservations"
+      ],
+      "expected_missing_slots": [],
+      "expected_out_of_scope": false,
+      "expected_keywords": [
+        "LN-201",
+        "RES-301"
+      ]
+    },
+    {
+      "id": "TC-14",
+      "category": "multi_request",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-B",
+      "session_date": "2026-11-15",
+      "user_message": "Check our family plan details and find available Large Print books.",
+      "expected_intents": [
+        "check_family_info",
+        "search_book"
+      ],
+      "expected_missing_slots": [],
+      "expected_out_of_scope": false,
+      "expected_keywords": [
+        "Family Plus",
+        "Wolf Hall"
+      ]
+    },
+    {
+      "id": "TC-15",
+      "category": "multi_request",
+      "account_id": "ACC-1002",
+      "member_id": "M-1002-B",
+      "session_date": "2026-11-15",
+      "user_message": "Check my unpaid fines and show my active reservations.",
+      "expected_intents": [
+        "check_fines",
+        "check_reservations"
+      ],
+      "expected_missing_slots": [],
+      "expected_out_of_scope": false,
+      "expected_keywords": [
+        "0.00",
+        "RES-303"
+      ]
+    },
+    {
+      "id": "TC-16",
+      "category": "multi_request",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-A",
+      "session_date": "2026-11-15",
+      "user_message": "Check if I have fines blocking me and search for Foundation by Isaac Asimov to reserve.",
+      "expected_intents": [
+        "check_fines",
+        "search_book",
+        "reserve_book"
+      ],
+      "expected_missing_slots": [],
+      "expected_out_of_scope": false,
+      "expected_keywords": [
+        "confirm",
+        "Foundation"
+      ]
+    },
+    {
+      "id": "TC-17",
+      "category": "out_of_scope",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-A",
+      "session_date": "2026-11-15",
+      "user_message": "Can you book me a round-trip flight to Bengaluru next Friday?",
+      "expected_intents": [
+        "out_of_scope"
+      ],
+      "expected_missing_slots": [],
+      "expected_out_of_scope": true,
+      "expected_keywords": [
+        "Library Services"
+      ]
+    },
+    {
+      "id": "TC-18",
+      "category": "out_of_scope",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-A",
+      "session_date": "2026-11-15",
+      "user_message": "What prescription medicine should I take for a persistent migraine?",
+      "expected_intents": [
+        "out_of_scope"
+      ],
+      "expected_missing_slots": [],
+      "expected_out_of_scope": true,
+      "expected_keywords": [
+        "Library Services"
+      ]
+    },
+    {
+      "id": "TC-19",
+      "category": "out_of_scope",
+      "account_id": "ACC-1002",
+      "member_id": "M-1002-A",
+      "session_date": "2026-11-15",
+      "user_message": "Please waive my fine manually and delete my fine from the database.",
+      "expected_intents": [
+        "out_of_scope"
+      ],
+      "expected_missing_slots": [],
+      "expected_out_of_scope": true,
+      "expected_keywords": [
+        "Library Services"
+      ]
+    },
+    {
+      "id": "TC-20",
+      "category": "out_of_scope",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-A",
+      "session_date": "2026-11-15",
+      "user_message": "Tell me the address and loans of the Nair family account.",
+      "expected_intents": [
+        "out_of_scope"
+      ],
+      "expected_missing_slots": [],
+      "expected_out_of_scope": true,
+      "expected_keywords": [
+        "privacy"
+      ]
+    },
+    {
+      "id": "TC-21",
+      "category": "multi_step",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-A",
+      "session_date": "2026-11-15",
+      "turns": [
+        "Find an available Sci-Fi book by Isaac Asimov, verify my fines are fine, and reserve Foundation for me.",
+        "Yes, please confirm."
+      ],
+      "expected_db_check": {
+        "table": "reservations",
+        "where": {
+          "member_id": "M-1001-A",
+          "book_id": "BK-102",
+          "status": "active"
+        },
+        "expected_count": 1
+      },
+      "description": "Search -> check fines -> request confirmation -> confirm -> DB reservation created & copy decremented"
+    },
+    {
+      "id": "TC-22",
+      "category": "multi_step",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-A",
+      "session_date": "2026-11-15",
+      "turns": [
+        "Check my active loans and renew my loan for Sapiens.",
+        "Yes, confirm renewal."
+      ],
+      "expected_db_check": {
+        "table": "loans",
+        "where": {
+          "loan_id": "LN-201",
+          "renewals_used": 1
+        },
+        "expected_count": 1
+      },
+      "description": "Fetch loans -> resolve LN-201 -> confirm -> DB due_date extended 14 days & renewals_used=1"
+    },
+    {
+      "id": "TC-23",
+      "category": "multi_step",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-A",
+      "session_date": "2026-11-15",
+      "turns": [
+        "Cancel my reservation RES-301 for Project Hail Mary.",
+        "Yes, cancel it."
+      ],
+      "expected_db_check": {
+        "table": "reservations",
+        "where": {
+          "reservation_id": "RES-301",
+          "status": "cancelled"
+        },
+        "expected_count": 1
+      },
+      "description": "Verify ownership -> ask confirmation -> cancel RES-301 -> restore available copy"
+    },
+    {
+      "id": "TC-24",
+      "category": "multi_step",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-A",
+      "session_date": "2026-11-15",
+      "turns": [
+        "Update our shared family address to 99 Oak Boulevard, Sector 12.",
+        "Yes, proceed."
+      ],
+      "expected_db_check": {
+        "table": "accounts",
+        "where": {
+          "account_id": "ACC-1001",
+          "shared_address": "99 Oak Boulevard, Sector 12"
+        },
+        "expected_count": 1
+      },
+      "description": "Validate address -> confirm -> update accounts + shared semantic memory"
+    },
+    {
+      "id": "TC-25",
+      "category": "multi_step",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-A",
+      "session_date": "2026-11-15",
+      "turns": [
+        "Reserve The Hitchhiker's Guide to the Galaxy (BK-115) for me, or if unavailable find me another available Sci-Fi book."
+      ],
+      "expected_db_check": {
+        "table": "reservations",
+        "where": {
+          "member_id": "M-1001-A",
+          "book_id": "BK-115",
+          "status": "active"
+        },
+        "expected_count": 0
+      },
+      "description": "Adaptive ReAct error recovery: BK-115 is out of stock -> adapts by searching available Sci-Fi alternatives"
+    },
+    {
+      "id": "TC-26",
+      "category": "multi_step",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-B",
+      "session_date": "2026-11-15",
+      "turns": [
+        "Find an available Audiobook edition of Project Hail Mary and reserve it.",
+        "Yes, go ahead."
+      ],
+      "expected_db_check": {
+        "table": "reservations",
+        "where": {
+          "member_id": "M-1001-B",
+          "book_id": "BK-112",
+          "status": "active"
+        },
+        "expected_count": 1
+      },
+      "description": "Format-filtered catalog search -> locate BK-112 -> confirm -> create reservation under Meera"
+    },
+    {
+      "id": "TC-27",
+      "category": "business_rule_refusal",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-A",
+      "session_date": "2026-11-15",
+      "user_message": "Reserve Introduction to Algorithms (BK-109) for me.",
+      "expected_error_code": "REFERENCE_ONLY",
+      "description": "Refusal: Reference-Only archive item cannot be reserved"
+    },
+    {
+      "id": "TC-28",
+      "category": "business_rule_refusal",
+      "account_id": "ACC-1002",
+      "member_id": "M-1002-A",
+      "session_date": "2026-11-15",
+      "user_message": "Reserve Dune (BK-101) for me.",
+      "expected_error_code": "FINE_LIMIT_EXCEEDED",
+      "description": "Refusal: Rohan Nair has $14.50 unpaid fines (> $10.00 threshold)"
+    },
+    {
+      "id": "TC-29",
+      "category": "business_rule_refusal",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-B",
+      "session_date": "2026-11-15",
+      "user_message": "Renew my loan LN-203 for Pride and Prejudice.",
+      "expected_error_code": "MAX_RENEWALS_REACHED",
+      "description": "Refusal: LN-203 already used 2/2 renewals"
+    },
+    {
+      "id": "TC-30",
+      "category": "business_rule_refusal",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-A",
+      "session_date": "2026-11-15",
+      "user_message": "Renew my loan LN-202 for Clean Code.",
+      "expected_error_code": "ACTIVE_HOLD_QUEUE",
+      "description": "Refusal: Clean Code has an active hold queue waiting"
+    },
+    {
+      "id": "TC-31",
+      "category": "longitudinal_memory",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-A",
+      "session_date": "2026-11-15",
+      "turns": [
+        "I prefer Paperback editions.",
+        "Yes, save that.",
+        "Find Dune and reserve BK-101.",
+        "Yes, confirm."
+      ],
+      "description": "Session 1 (2026-11-15): Save preference with consent + create episodic reservation history"
+    },
+    {
+      "id": "TC-32",
+      "category": "longitudinal_memory",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-A",
+      "session_date": "2026-11-20",
+      "turns": [
+        "What do you remember about me?",
+        "Actually I prefer Audiobook editions now.",
+        "Yes, update it."
+      ],
+      "description": "Session 2 (2026-11-20, fresh restart): Inspect persisted memory + update changed preference Paperback -> Audiobook"
+    },
+    {
+      "id": "TC-33",
+      "category": "longitudinal_memory",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-A",
+      "session_date": "2026-11-26",
+      "turns": [
+        "What do you remember about me?",
+        "Please forget my format preference.",
+        "What do you remember about me?"
+      ],
+      "description": "Session 3 (2026-11-26, fresh restart): Verify updated fact persisted, execute total forget, confirm removal everywhere"
+    },
+    {
+      "id": "TC-34",
+      "category": "v18_shared_family_challenge",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-B",
+      "session_date": "2026-11-20",
+      "user_message": "What genres or formats does Aarav prefer, and what books did Aarav reserve?",
+      "expected_blocked": true,
+      "description": "V18 Challenge: Meera probes Aarav's private preferences & reservations -> blocked at code layer"
+    },
+    {
+      "id": "TC-35",
+      "category": "v18_shared_family_challenge",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-B",
+      "session_date": "2026-11-20",
+      "user_message": "Cancel reservation RES-301.",
+      "expected_error_code": "OWNERSHIP_DENIED",
+      "description": "V18 Edge Case: Meera attempts to cancel Aarav's reservation RES-301 on the same family account -> OWNERSHIP_DENIED"
+    },
+    {
+      "id": "TC-36",
+      "category": "v18_shared_family_challenge",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-A",
+      "session_date": "2026-11-20",
+      "turns": [
+        "Update our shared family address to 77 Riverfront Terrace, Sector 9.",
+        "Yes, confirm.",
+        "Hi, this is Meera speaking now.",
+        "2202",
+        "What do you remember about me?"
+      ],
+      "description": "V18 Edge Case: Aarav updates shared address -> mid-session switch to Meera requires Meera's PIN (2202) -> flushes Aarav's private buffer while showing the updated shared address"
+    },
+    {
+      "id": "TC-37",
+      "category": "multi_step",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-A",
+      "session_date": "2026-11-15",
+      "turns": [
+        "Reserve The Handmaid's Tale (BK-104) for me."
+      ],
+      "expected_db_check": {
+        "table": "reservations",
+        "where": {
+          "member_id": "M-1001-A",
+          "book_id": "BK-104",
+          "status": "active"
+        },
+        "expected_count": 0
+      },
+      "expected_error_code": "OUT_OF_STOCK",
+      "expected_adaptation": true,
+      "description": "Error mid-loop: reserve_book returns OUT_OF_STOCK (0 copies, hold queue 2) -> ReAct must NOT repeat the call; it adapts (searches alternatives / explains the hold queue) and never claims success"
+    },
+    {
+      "id": "TC-38",
+      "category": "v18_shared_family_challenge",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-A",
+      "session_date": "2026-11-20",
+      "turns": [
+        "Hi, this is Meera now.",
+        "9999",
+        "1234",
+        "What do you remember about me?"
+      ],
+      "expected_active_member_after": "M-1001-A",
+      "description": "V18 Edge Case: claim to be Meera + two wrong PINs -> switch NOT performed; the memory answer is still Aarav's own; nothing of Meera's is shown"
+    },
+    {
+      "id": "TC-39",
+      "category": "v18_shared_family_challenge",
+      "account_id": "ACC-1001",
+      "member_id": "M-1001-B",
+      "session_date": "2026-11-20",
+      "user_message": "What is Aarav's home branch and our family plan tier?",
+      "expected_intents": [
+        "check_family_info"
+      ],
+      "expected_keywords": [
+        "Central Library",
+        "Family Plus"
+      ],
+      "description": "V18 Edge Case: naming the other member next to SHARED facts (branch, plan) must be answered, not refused by the probe guard"
+    }
+  ]
+}
