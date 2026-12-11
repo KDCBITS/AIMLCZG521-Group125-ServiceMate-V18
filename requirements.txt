@@ -1,0 +1,14 @@
+# Core runtime dependencies (ServiceMate V18 — Group 125). Installs in under a minute.
+pydantic>=2.6.0
+python-dotenv>=1.0.1
+openai>=1.30.0
+tiktoken>=0.7.0
+rich>=13.7.0
+streamlit>=1.35.0
+
+# Reporting & charts (scripts/analyze_logs.py)
+matplotlib>=3.8.0
+pandas>=2.2.0
+
+# Local GPU inference (SERVICEMATE_PROVIDER=huggingface) is OPTIONAL and several GB:
+#   pip install -r requirements-gpu.txt
